@@ -2,7 +2,7 @@
 id: des5-sugestao-expansao
 title: "Sugestão de como expandir e melhorar o processo"
 type: spike
-status: ready
+status: cancelled
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,11 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| cancelled | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+
+> **Substituída (12/ago/26)** por [des5-reescrever-readme](../../ready/des5-reescrever-readme/item.md):
+> decisão do refinamento foi concentrar toda a documentação (arquitetura + sugestões) no
+> `README.md` em vez de um `docs/sugestoes-expansao.md` separado.
 
 > Como avaliador do desafio, quero ver sugestões concretas de próximos passos, pra entender
 > que a solução foi pensada além do escopo mínimo entregue.

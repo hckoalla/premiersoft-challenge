@@ -8,11 +8,11 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 6 |
+| ready | 8 |
 | in-progress | 0 |
 | qa | 4 |
 | done | 4 |
-| cancelled | 0 |
+| cancelled | 2 |
 | blocked | 0 |
 
 ## Por épica
@@ -37,6 +37,9 @@
 
 ### [DES-5](_epicas/DES-5.md) · Extras (Diferenciais)
 - [ready] des5-autenticacao-balancas — P2 (código)
-- [ready] des5-desenho-arquitetura — P3 (documentação)
-- [ready] des5-sugestao-expansao — P3 (documentação)
+- [ready] des5-reescrever-readme — P2 (documentação — substitui des5-desenho-arquitetura + des5-sugestao-expansao)
+- [ready] des5-cobertura-testes — P1 (código, JaCoCo, ~90%)
 - [ready] des5-retentativa-idempotencia — P3 (documentação, não implementado)
+- [ready] des5-sugestao-teste-carga — P3 (documentação, não implementado)
+- [cancelled] des5-desenho-arquitetura — substituída por des5-reescrever-readme
+- [cancelled] des5-sugestao-expansao — substituída por des5-reescrever-readme
