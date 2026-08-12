@@ -44,7 +44,9 @@ antes da implementação. Suíte: JUnit 5 + Spring Boot Test (`spring-boot-start
    trabalho que ainda não têm item de backlog formal (setup, spikes).
 2. Mover o item pra `in-progress/` (se já existir como item de backlog).
 3. Desenvolver em TDD até cobrir os critérios de aceitação.
-4. Rodar a suíte de testes localmente (ver gotcha do `JAVA_HOME` abaixo).
+4. Rodar a suíte de testes localmente — `mvn test` (unitário/slice, rápido) e `mvn verify`
+   (inclui `*IT.java`, precisa do `docker compose up -d` de pé). Requer `JAVA_HOME` apontando
+   pra uma JDK 17 (ver gotchas).
 5. Commit(s) em conventional commits, sem atribuição de IA na mensagem.
 6. Push da branch + `gh pr create` + mover o item pra `qa/` no mesmo commit da branch.
 7. Merge do PR — **um PR por história, nunca acumular várias histórias no mesmo PR.**
@@ -53,11 +55,15 @@ antes da implementação. Suíte: JUnit 5 + Spring Boot Test (`spring-boot-start
 
 ## Gotchas conhecidos
 
-- **`mvn test` falha com "Mockito cannot mock this class"**: a máquina tem várias JDKs
-  instaladas e a `JAVA_HOME` padrão aponta pra uma versão (25) que o Mockito ainda não
-  suporta. Rodar forçando a JDK 17: `JAVA_HOME="C:\Program Files\Java\jdk-17" mvn test`.
-  Detalhe em [backlog/README.md](backlog/README.md#gotchas-conhecidos).
+- **Mockito/Byte Buddy não funcionam na JDK 25 desse ambiente** (nem com a versão mais nova
+  do Mockito) — `JAVA_HOME` do sistema precisa apontar pra uma JDK 17 (decisão do usuário,
+  12/ago/26 — trocado globalmente na máquina em vez de usar Maven Toolchains). Detalhe
+  completo em [backlog/README.md](backlog/README.md#gotchas-conhecidos).
 - **`gh pr create`/`gh pr merge` falham com "you are not logged into any github hosts"**: o
   `gh` CLI não está autenticado neste ambiente (separado das credenciais do `git push`, que
   funcionam via Credential Manager). Rodar `gh auth login` numa sessão interativa antes de
   pedir pra criar/mergear PRs por aqui.
+- **Testcontainers não funciona neste Windows** e **`mvn test` não roda os testes
+  `*IT.java`** (convenção do Failsafe, não do Surefire) — detalhe completo em
+  [backlog/README.md](backlog/README.md#gotchas-conhecidos). Resumo: testes de integração de
+  repository rodam contra o MariaDB do `docker-compose` via `mvn verify`, não Testcontainers.

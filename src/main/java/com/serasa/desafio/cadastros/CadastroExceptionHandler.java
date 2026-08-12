@@ -1,0 +1,27 @@
+package com.serasa.desafio.cadastros;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Map;
+
+@RestControllerAdvice
+public class CadastroExceptionHandler {
+
+    @ExceptionHandler(CodigoDuplicadoException.class)
+    public ResponseEntity<Map<String, String>> tratarCodigoDuplicado(CodigoDuplicadoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(FilialNaoEncontradaException.class)
+    public ResponseEntity<Map<String, String>> tratarFilialNaoEncontrada(FilialNaoEncontradaException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(BalancaNaoEncontradaException.class)
+    public ResponseEntity<Map<String, String>> tratarBalancaNaoEncontrada(BalancaNaoEncontradaException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
+    }
+}

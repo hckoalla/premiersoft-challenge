@@ -1,0 +1,23 @@
+meta {
+  name: Atualizar Balança
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/balancas/{{balancaId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "codigo": "BAL-01",
+    "tara": 550.0,
+    "filialId": {{filialId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Remover Balança
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/balancas/{{balancaId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

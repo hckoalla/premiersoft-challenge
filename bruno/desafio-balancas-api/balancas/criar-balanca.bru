@@ -1,0 +1,29 @@
+meta {
+  name: Criar Balança
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/balancas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "codigo": "BAL-01",
+    "tara": 500.0,
+    "filialId": {{filialId}}
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("balancaId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+}
