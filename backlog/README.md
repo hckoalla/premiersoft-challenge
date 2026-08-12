@@ -95,11 +95,25 @@ test-first). Ver `_epicas/DES-2.md` e `_epicas/DES-3.md` para o estado real de c
 
 ## Gotchas conhecidos
 
-- **`mvn test` falha com "Mockito cannot mock this class" mesmo com código correto**: a
-  máquina tem várias JDKs instaladas (`C:\Program Files\Java\jdk-17`, `-20`, `-23`, `-25`) e
-  a `JAVA_HOME` do ambiente aponta pra JDK 25 — mas o Mockito (via Spring Boot 3.3.4) ainda
-  não gera bytecode compatível com Java 25. O `java`/`javac` soltos no PATH já resolvem pra
-  JDK 17 (compatível com o `<java.version>` do `pom.xml`), só o Maven que pega a `JAVA_HOME`
-  errada. Solução: rodar o Maven forçando a JDK 17, ex.
-  `JAVA_HOME="C:\Program Files\Java\jdk-17" mvn test`. Se voltar a acontecer, checar
-  `mvn -version` e comparar com `java -version`.
+- **Por questões de ambiente, o projeto segue apenas com Java 17**: `JAVA_HOME` do sistema
+  precisa apontar pra uma JDK 17. Setup necessário em máquina nova: instalar JDK 17 e ajustar
+  `JAVA_HOME`.
+- **Testcontainers não sobe nenhum container nesse ambiente** (`Could not find a valid Docker
+  environment`, `BadRequestException Status 400`, mesmo com `docker`/`docker compose` funcionando
+  normalmente pela CLI): a lib Java do Testcontainers não fala com o named pipe do Docker
+  Desktop nesse Windows, nem apontando `DOCKER_HOST` pro pipe correto
+  (`npipe:////./pipe/dockerDesktopLinuxEngine`, visível via `docker context ls`). Não
+  investigado a fundo — contorno adotado: testes de integração de repository (`*IT.java`)
+  rodam contra o MariaDB real do `docker-compose` (não efêmero), com
+  `@AutoConfigureTestDatabase(replace = NONE)`. Exige `docker compose up -d` rodando antes de
+  `mvn verify`.
+- **`mvn test` não roda os testes `*IT.java`**: são convenção do plugin Failsafe (integração),
+  não do Surefire (unitário/slice) — rodam só com `mvn verify` (plugin já configurado no
+  `pom.xml`). `mvn test` continua rápido e sem depender do banco; `mvn verify` roda tudo,
+  precisa do `docker compose up -d` de pé.
+- **Migração Flyway com tipo de coluna "óbvio" quebra o `ddl-auto: validate` do Hibernate**:
+  o Hibernate valida contra o tipo SQL que ele mesmo geraria, não contra "o que faz sentido"
+  — `Double` do Java espera `DOUBLE`, não `DECIMAL(10,2)`; `String` espera `VARCHAR`, não
+  `CHAR`, mesmo pra campos de tamanho fixo como `uf`. Escrever a migração pensando no que o
+  Hibernate vai comparar, não só no que é "mais correto" em SQL puro — ou testar cedo (é
+  exatamente pra isso que serve o `BalancaRepositoryIT` rodando de verdade contra o MariaDB).
