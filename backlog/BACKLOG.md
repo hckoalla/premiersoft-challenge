@@ -8,10 +8,10 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 8 |
+| ready | 7 |
 | in-progress | 0 |
 | qa | 4 |
-| done | 4 |
+| done | 5 |
 | cancelled | 2 |
 | blocked | 0 |
 
@@ -24,6 +24,7 @@
 - [qa] des1-cadastro-balanca — P0 (aguardando smoke test manual do usuário)
 - [done] des1-transacao-transporte — P0
 
+
 ### [DES-2](_epicas/DES-2.md) · Recepção dos Dados das Balanças
 - [qa] des2-endpoint-recepcao-leituras — P0 (aguardando smoke test manual do usuário)
 
@@ -31,8 +32,8 @@
 - [qa] des3-persistir-pesagem-estabilizada — P0 (aguardando smoke test manual do usuário)
 
 ### [DES-4](_epicas/DES-4.md) · Relatórios/Estatísticas
-- [qa] des4-relatorio-custo-margem-por-tipo-grao — P1 (aguardando smoke test manual do usuário)
-- [ready] des4-relatorio-volume-por-filial-balanca-periodo — P1
+- [done] des4-relatorio-custo-margem-por-tipo-grao — P1
+- [qa] des4-relatorio-volume-por-filial-balanca-periodo — P1 (aguardando smoke test manual do usuário)
 - [ready] des4-relatorio-rastreabilidade-caminhao — P1
 
 ### [DES-5](_epicas/DES-5.md) · Extras (Diferenciais)

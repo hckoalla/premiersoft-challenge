@@ -1,0 +1,15 @@
+meta {
+  name: Volume com Filtros (filial, balança, período)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/relatorios/volume?filialId={{filialId}}&balancaId={{balancaId}}&dataInicio=2026-01-01T00:00:00Z&dataFim=2026-12-31T23:59:59Z
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
