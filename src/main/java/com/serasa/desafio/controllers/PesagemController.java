@@ -1,0 +1,26 @@
+package com.serasa.desafio.controllers;
+
+import com.serasa.desafio.controllers.dto.LeituraBalancaRequestDto;
+import com.serasa.desafio.services.EstabilizacaoService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/balancas")
+public class PesagemController {
+
+    private final EstabilizacaoService estabilizacaoService;
+
+    public PesagemController(EstabilizacaoService estabilizacaoService) {
+        this.estabilizacaoService = estabilizacaoService;
+    }
+
+    @PostMapping("/leituras")
+    public ResponseEntity<Void> receberLeitura(@RequestBody LeituraBalancaRequestDto leitura) {
+        estabilizacaoService.processarLeitura(leitura.idBalanca(), leitura.placa(), leitura.peso());
+        return ResponseEntity.accepted().build();
+    }
+}
