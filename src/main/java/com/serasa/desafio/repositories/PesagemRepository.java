@@ -34,4 +34,6 @@ public interface PesagemRepository extends JpaRepository<Pesagem, Long> {
         @Param("balancaId") Long balancaId,
         @Param("dataInicio") Instant dataInicio,
         @Param("dataFim") Instant dataFim);
+
+    List<Pesagem> findByTransacaoTransporte_IdIn(List<Long> transacaoTransporteIds);
 }

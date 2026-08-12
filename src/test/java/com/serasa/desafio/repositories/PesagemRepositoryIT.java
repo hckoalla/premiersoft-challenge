@@ -178,4 +178,20 @@ class PesagemRepositoryIT {
 
         assertThat(agregados).isEmpty();
     }
+
+    @Test
+    void buscaPesagensPorIdsDeTransacaoEIgnoraAsDeOutrasTransacoes() {
+        Filial filial = filialRepository.save(new Filial("Filial Rastreabilidade", "Sao Paulo", "SP"));
+        TipoGrao soja = tipoGraoRepository.save(new TipoGrao("Soja Rastreabilidade", 180.0));
+        Balanca balanca = balancaRepository.save(new Balanca("BAL-RAS", 500.0, filial));
+
+        Pesagem pesagemBuscada = criarPesagem(soja, filial, "RAS1111", balanca, 1000.0, 180.0);
+        criarPesagem(soja, filial, "RAS2222", balanca, 500.0, 90.0);
+
+        List<Pesagem> encontradas = pesagemRepository.findByTransacaoTransporte_IdIn(
+            List.of(pesagemBuscada.getTransacaoTransporte().getId()));
+
+        assertThat(encontradas).hasSize(1);
+        assertThat(encontradas.get(0).getPesoLiquido()).isEqualTo(1000.0);
+    }
 }
