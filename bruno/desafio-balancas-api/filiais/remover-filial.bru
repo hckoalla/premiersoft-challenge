@@ -1,0 +1,15 @@
+meta {
+  name: Remover Filial
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/filiais/{{filialId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

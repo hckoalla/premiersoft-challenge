@@ -52,6 +52,6 @@ public class BalancaService {
 
     private Filial resolverFilial(Long filialId) {
         return filialRepository.findById(filialId)
-            .orElseThrow(() -> new FilialNaoEncontradaException("Filial " + filialId + " não encontrada"));
+            .orElseThrow(() -> new ReferenciaFilialInvalidaException("Filial " + filialId + " não encontrada"));
     }
 }

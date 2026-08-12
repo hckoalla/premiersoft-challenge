@@ -8,9 +8,9 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 13 |
+| ready | 11 |
 | in-progress | 0 |
-| qa | 1 |
+| qa | 3 |
 | done | 0 |
 | cancelled | 0 |
 | fase2 | 0 |
@@ -21,8 +21,8 @@
 ### [DES-1](_epicas/DES-1.md) · Cadastros
 - [ready] des1-cadastro-tipo-grao — P0
 - [ready] des1-cadastro-caminhao — P0
-- [ready] des1-cadastro-filial — P0
-- [ready] des1-cadastro-balanca — P0
+- [qa] des1-cadastro-filial — P0 (aguardando smoke test manual do usuário)
+- [qa] des1-cadastro-balanca — P0 (aguardando smoke test manual do usuário)
 - [ready] des1-transacao-transporte — P0
 
 ### [DES-2](_epicas/DES-2.md) · Recepção dos Dados das Balanças

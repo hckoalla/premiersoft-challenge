@@ -62,6 +62,13 @@ antes da implementação. Suíte: JUnit 5 + Spring Boot Test (`spring-boot-start
   `gh` CLI não está autenticado neste ambiente (separado das credenciais do `git push`, que
   funcionam via Credential Manager). Rodar `gh auth login` numa sessão interativa antes de
   pedir pra criar/mergear PRs por aqui.
+- **`git push`/`git fetch` travando (timeout, sem erro)**: o Git Credential Manager tem mais
+  de uma conta GitHub associada e fica esperando o usuário escolher qual usar — só que esse
+  prompt não aparece em terminais não-interativos, então o comando trava até estourar o
+  timeout, sem nenhuma mensagem de erro. Resolvido fixando a conta pra este repo (config
+  local, não global): `git config --local credential.https://github.com.username hckoalla`.
+  Se voltar a travar, checar se essa config ainda está setada
+  (`git config --local --get credential.https://github.com.username`).
 - **Testcontainers não funciona neste Windows** e **`mvn test` não roda os testes
   `*IT.java`** (convenção do Failsafe, não do Surefire) — detalhe completo em
   [backlog/README.md](backlog/README.md#gotchas-conhecidos). Resumo: testes de integração de

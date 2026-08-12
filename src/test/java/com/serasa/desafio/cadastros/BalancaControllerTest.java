@@ -67,7 +67,7 @@ class BalancaControllerTest {
     @Test
     void criarComFilialInexistenteRetorna400() throws Exception {
         when(balancaService.criar(eq("BAL-01"), eq(500.0), eq(99L)))
-            .thenThrow(new FilialNaoEncontradaException("Filial 99 não encontrada"));
+            .thenThrow(new ReferenciaFilialInvalidaException("Filial 99 não encontrada"));
 
         mockMvc.perform(post("/api/balancas")
                 .contentType(MediaType.APPLICATION_JSON)

@@ -49,7 +49,7 @@ class BalancaServiceTest {
         when(filialRepository.findById(1L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.criar("BAL-01", 500.0, 1L))
-            .isInstanceOf(FilialNaoEncontradaException.class);
+            .isInstanceOf(ReferenciaFilialInvalidaException.class);
 
         verify(balancaRepository, never()).save(any());
     }
