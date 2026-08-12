@@ -12,13 +12,16 @@ para análise administrativa. Crie ou Desenhe relatórios com as informações q
 importante."
 
 Diferente das outras épicas, o próprio enunciado deixa o escopo em aberto — não há uma lista
-fechada de campos ou telas pedidas. Refinamento aqui depende de decidir, junto com o usuário,
-quais perguntas de negócio o sistema deve responder (ex: custo total por filial/período,
-margem aplicada por tipo de grão, volume por balança, tempo médio de estabilização) antes de
-desenhar os relatórios propriamente ditos.
+fechada de campos ou telas pedidas. Refinado com o usuário (12/ago/26) pra 3 eixos:
 
-Critérios de sucesso: a definir durante o refinamento socrático desta épica.
+1. **Custo e margem por tipo de grão** — [des4-relatorio-custo-margem-por-tipo-grao](../ready/des4-relatorio-custo-margem-por-tipo-grao/item.md)
+2. **Volume por filial/balança/período** — [des4-relatorio-volume-por-filial-balanca-periodo](../ready/des4-relatorio-volume-por-filial-balanca-periodo/item.md)
+3. **Rastreabilidade por caminhão** — [des4-relatorio-rastreabilidade-caminhao](../ready/des4-relatorio-rastreabilidade-caminhao/item.md)
+
+Ficou fora do escopo (conscientemente, não avaliado ainda pra `fase2`): saúde operacional das
+balanças (tempo médio de estabilização, taxa de rejeição de leituras).
 
 ## Estado atual (12/ago/26)
 
-Não iniciado. Depende de DES-3 (não há dado estabilizado persistido ainda pra reportar).
+3 histórias refinadas, em `ready/`. Todas dependem de DES-3 (não há dado estabilizado
+persistido ainda pra reportar).

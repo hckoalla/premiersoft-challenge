@@ -42,4 +42,13 @@ e [SessaoBalancaTest](../../src/test/java/com/serasa/desafio/core/SessaoBalancaT
 **Faltando (itens formais ainda não refinados):**
 - Persistência de verdade — hoje o evento de estabilização só é logado
   (`aoEstabilizar`), não grava no banco.
-- Resolução de tara, tipo de grão e cálculo de custo — depende de DES-1 existir.
+- Resolução de tara (via `Balanca.codigo`, ver DES-1) e tipo de grão (via a
+  `TransacaoTransporte` em aberto pra aquela placa, ver DES-1) — ambos dependem de DES-1.
+- Fechamento automático da `TransacaoTransporte` em aberto no momento da estabilização (regra
+  definida em [des1-transacao-transporte](../ready/des1-transacao-transporte/item.md)).
+
+**Correção de leitura do PDF (refinamento de 12/ago/26):** "Custo da carga" é simplesmente
+`pesoLiquido (ton) × precoCompraPorTonelada` do tipo de grão. Margem de lucro / preço de
+venda (que dependem da quantidade disponível na doca) **não fazem parte de DES-3** — ficam em
+DES-4 (Relatórios), calculados por agregação sobre as pesagens no momento do relatório, não
+armazenados como campo.
