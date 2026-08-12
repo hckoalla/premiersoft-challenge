@@ -1,0 +1,23 @@
+meta {
+  name: Atualizar Filial
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/filiais/{{filialId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Matriz SP",
+    "cidade": "Sao Paulo",
+    "uf": "SP"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

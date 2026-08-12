@@ -20,19 +20,12 @@ mvn verify                    # compila, roda testes (unitário + integração)
 mvn spring-boot:run           # sobe a aplicação em localhost:8080
 ```
 
-O `mvn verify` já aplica as migrações Flyway automaticamente. Como o cadastro de Filial
-ainda não tem endpoint REST (só a entidade), pra testar o cadastro de Balança é preciso
-semear uma Filial direto no banco antes:
-
-```bash
-docker exec desafio-balancas-mariadb mariadb -udesafio -pdesafio desafio_balancas \
-  -e "INSERT INTO filial (nome, cidade, uf) VALUES ('Matriz', 'Sao Paulo', 'SP');"
-```
+O `mvn verify` já aplica as migrações Flyway automaticamente.
 
 Chamadas de exemplo prontas em [bruno/desafio-balancas-api/](bruno/desafio-balancas-api/)
 (collection do [Bruno](https://www.usebruno.com/), opcional — dá pra usar `curl`/Postman
-igual). Ajuste a variável `filialId` no ambiente `local.bru` pro `id` da Filial semeada
-acima.
+igual). Rode "Criar Filial" antes de "Criar Balança" — o `filialId` é preenchido
+automaticamente na variável de ambiente a partir da resposta.
 
 # Expansão
 

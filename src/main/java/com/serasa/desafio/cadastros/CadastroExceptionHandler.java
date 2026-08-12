@@ -15,13 +15,23 @@ public class CadastroExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
     }
 
+    @ExceptionHandler(ReferenciaFilialInvalidaException.class)
+    public ResponseEntity<Map<String, String>> tratarReferenciaFilialInvalida(ReferenciaFilialInvalidaException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("erro", ex.getMessage()));
+    }
+
     @ExceptionHandler(FilialNaoEncontradaException.class)
     public ResponseEntity<Map<String, String>> tratarFilialNaoEncontrada(FilialNaoEncontradaException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("erro", ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
     }
 
     @ExceptionHandler(BalancaNaoEncontradaException.class)
     public ResponseEntity<Map<String, String>> tratarBalancaNaoEncontrada(BalancaNaoEncontradaException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(FilialEmUsoException.class)
+    public ResponseEntity<Map<String, String>> tratarFilialEmUso(FilialEmUsoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
     }
 }

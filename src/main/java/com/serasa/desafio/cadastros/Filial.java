@@ -25,6 +25,12 @@ public class Filial {
         this.uf = uf;
     }
 
+    public void atualizar(String nome, String cidade, String uf) {
+        this.nome = nome;
+        this.cidade = cidade;
+        this.uf = uf;
+    }
+
     public Long getId() {
         return id;
     }
