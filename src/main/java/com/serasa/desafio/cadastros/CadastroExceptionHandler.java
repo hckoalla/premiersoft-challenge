@@ -39,4 +39,9 @@ public class CadastroExceptionHandler {
     public ResponseEntity<Map<String, String>> tratarCaminhaoNaoEncontrado(CaminhaoNaoEncontradoException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
     }
+
+    @ExceptionHandler(TipoGraoNaoEncontradoException.class)
+    public ResponseEntity<Map<String, String>> tratarTipoGraoNaoEncontrado(TipoGraoNaoEncontradoException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
+    }
 }

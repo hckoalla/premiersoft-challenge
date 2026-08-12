@@ -1,0 +1,28 @@
+meta {
+  name: Criar Tipo de Grão
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/tipos-grao
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Soja",
+    "precoCompraPorTonelada": 180.50
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("tipoGraoId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Atualizar Tipo de Grão
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/tipos-grao/{{tipoGraoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Milho",
+    "precoCompraPorTonelada": 95.0
+  }
+}
+
+assert {
+  res.status: eq 200
+}
