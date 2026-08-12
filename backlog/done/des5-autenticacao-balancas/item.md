@@ -2,7 +2,7 @@
 id: des5-autenticacao-balancas
 title: "Autenticação das balanças no endpoint de recepção"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: api
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | api |
+| done | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | api |
 
 > Depende de [des1-cadastro-balanca](../des1-cadastro-balanca/item.md) (campo `token`) e de
 > [des2-endpoint-recepcao-leituras](../../qa/des2-endpoint-recepcao-leituras/item.md).

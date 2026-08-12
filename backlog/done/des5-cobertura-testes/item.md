@@ -2,7 +2,7 @@
 id: des5-cobertura-testes
 title: "Cobertura de testes unitários (~90%)"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P1 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P1 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero ver a cobertura de testes medida e alta, para confirmar
 > que o TDD praticado ao longo do projeto realmente resultou numa suíte confiável, não só em

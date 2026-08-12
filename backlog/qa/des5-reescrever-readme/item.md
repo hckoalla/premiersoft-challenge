@@ -2,7 +2,7 @@
 id: des5-reescrever-readme
 title: "Reescrever o README com tudo que o projeto alcança + arquitetura + sugestões de expansão"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| qa | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero abrir o README e entender rapidamente o que o projeto
 > resolve, como rodar, o que já foi entregue e como a solução foi pensada — sem precisar
@@ -63,3 +63,20 @@ porque é o primeiro (e provavelmente único) arquivo que um avaliador externo v
 - Puxar conteúdo técnico das decisões já tomadas ao longo da conversa/commits (não repetir
   trabalho de design, só consolidar e explicar).
 - Diagrama Mermaid renderiza nativamente no GitHub — usar bloco ` ```mermaid `.
+
+## Progresso (12/ago/26)
+- `README.md` reescrito com sumário navegável e 6 seções: O que o projeto faz, O que foi
+  entregue (mapeado pelos 6 tópicos do PDF, tabela dos 3 endpoints de relatório), Como rodar
+  (setup mantido, só reencaixado), Arquitetura, Testes, Sugestões de expansão.
+- Seção Arquitetura: diagrama Mermaid `sequenceDiagram` do fluxo completo de uma leitura
+  (ESP32 → autenticação → estabilização → persistência), decisão de porta
+  (`PesagemEstabilizadaListener`) e por quê, decisão de não armazenar `quantidadeDisponivel`
+  como contador, e a limitação conhecida de escala horizontal (estado em memória).
+- Seção Sugestões de expansão absorve o conteúdo de
+  [des5-retentativa-idempotencia](../../ready/des5-retentativa-idempotencia/item.md) e
+  [des5-sugestao-teste-carga](../../ready/des5-sugestao-teste-carga/item.md) — as duas
+  histórias têm como único critério de aceite "documentar nessa seção do README", então
+  ficam concluídas junto com esta.
+- Seção "O que foi entregue" reflete o estado real do backlog no momento da escrita
+  (`backlog/BACKLOG.md`): tópicos 1, 4 e a autenticação do tópico 5 já aprovados pelo
+  usuário; tópicos 2 e 3 implementados e testados, aguardando aprovação manual final.

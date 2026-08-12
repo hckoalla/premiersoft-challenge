@@ -2,7 +2,7 @@
 id: des5-sugestao-teste-carga
 title: "Sugestão de teste de carga/volume para os endpoints (documentação, não implementado)"
 type: spike
-status: ready
+status: qa
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| qa | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero ver que a solução foi pensada pra volume real de
 > tráfego (várias balanças enviando a cada 100ms), mesmo que o teste de carga em si não
@@ -57,3 +57,7 @@ os demais (cadastros, relatórios) são de uso esporádico/administrativo.
 
 ## Fora de escopo
 - Escrever e executar os scripts de k6/Gatling — é só a sugestão de abordagem, documentada.
+
+## Progresso (12/ago/26)
+Documentado na seção "Sugestões de expansão" do [README.md](../../../README.md#sugestão-de-teste-de-cargavolume),
+junto com `des5-reescrever-readme`.
