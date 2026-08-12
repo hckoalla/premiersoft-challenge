@@ -1,0 +1,19 @@
+meta {
+  name: Listar Transações Abertas
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/transacoes-transporte?aberta=true
+  body: none
+  auth: none
+}
+
+params:query {
+  aberta: true
+}
+
+assert {
+  res.status: eq 200
+}

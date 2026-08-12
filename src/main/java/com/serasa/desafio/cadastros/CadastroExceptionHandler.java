@@ -44,4 +44,24 @@ public class CadastroExceptionHandler {
     public ResponseEntity<Map<String, String>> tratarTipoGraoNaoEncontrado(TipoGraoNaoEncontradoException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
     }
+
+    @ExceptionHandler(ReferenciaInvalidaException.class)
+    public ResponseEntity<Map<String, String>> tratarReferenciaInvalida(ReferenciaInvalidaException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(TransacaoTransporteNaoEncontradaException.class)
+    public ResponseEntity<Map<String, String>> tratarTransacaoNaoEncontrada(TransacaoTransporteNaoEncontradaException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(TransacaoJaAbertaException.class)
+    public ResponseEntity<Map<String, String>> tratarTransacaoJaAberta(TransacaoJaAbertaException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(TransacaoFechadaException.class)
+    public ResponseEntity<Map<String, String>> tratarTransacaoFechada(TransacaoFechadaException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
+    }
 }

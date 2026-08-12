@@ -26,3 +26,9 @@ Critérios de sucesso:
   referencia Caminhão + Tipo de Grão + Filial).
 - Transação de Transporte modela o ciclo de vida (início na saída da filial rumo à fazenda,
   fim na pesagem/descarga na doca).
+
+## Estado atual (12/ago/26)
+
+**Épica completa** — as 5 histórias (Caminhão, Tipo de Grão, Filial, Balança, Transação de
+Transporte) têm CRUD implementado em TDD, com migrações Flyway e testes de integração contra
+MariaDB real. Desbloqueia DES-3.

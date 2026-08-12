@@ -1,0 +1,15 @@
+meta {
+  name: Remover Transação (só enquanto aberta)
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/transacoes-transporte/{{transacaoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
