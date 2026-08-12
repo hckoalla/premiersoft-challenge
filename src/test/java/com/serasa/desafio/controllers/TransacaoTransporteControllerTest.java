@@ -126,6 +126,30 @@ class TransacaoTransporteControllerTest {
     }
 
     @Test
+    void buscarPorIdQuandoExisteRetorna200() throws Exception {
+        TransacaoTransporte transacao = novaTransacao();
+        when(transacaoService.buscarPorId(10L)).thenReturn(transacao);
+
+        mockMvc.perform(get("/api/transacoes-transporte/10"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.caminhaoId").value(1));
+    }
+
+    @Test
+    void atualizarComDadosValidosRetorna200() throws Exception {
+        TransacaoTransporte transacao = novaTransacao();
+        when(transacaoService.atualizar(10L, 1L, 2L, 3L)).thenReturn(transacao);
+
+        mockMvc.perform(put("/api/transacoes-transporte/10")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"caminhaoId":1,"tipoGraoId":2,"filialId":3}
+                    """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.caminhaoId").value(1));
+    }
+
+    @Test
     void atualizarQuandoFechadaRetorna409() throws Exception {
         when(transacaoService.atualizar(10L, 1L, 2L, 3L))
             .thenThrow(new TransacaoFechadaException("Transação 10 já está fechada e não pode ser editada"));

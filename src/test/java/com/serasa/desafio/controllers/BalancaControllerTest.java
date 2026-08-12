@@ -112,6 +112,18 @@ class BalancaControllerTest {
     }
 
     @Test
+    void buscarPorIdQuandoExisteRetorna200() throws Exception {
+        Filial filial = new Filial("Matriz", "Sao Paulo", "SP");
+        Balanca balanca = new Balanca("BAL-01", 500.0, filial);
+        org.springframework.test.util.ReflectionTestUtils.setField(balanca, "id", 1L);
+        when(balancaService.buscarPorId(1L)).thenReturn(balanca);
+
+        mockMvc.perform(get("/api/balancas/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.codigo").value("BAL-01"));
+    }
+
+    @Test
     void listarRetornaListaDeBalancas() throws Exception {
         Filial filial = new Filial("Matriz", "Sao Paulo", "SP");
         Balanca balanca = new Balanca("BAL-01", 500.0, filial);

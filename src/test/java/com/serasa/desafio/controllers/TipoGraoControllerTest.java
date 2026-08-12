@@ -87,6 +87,17 @@ class TipoGraoControllerTest {
     }
 
     @Test
+    void buscarPorIdQuandoExisteRetorna200() throws Exception {
+        TipoGrao tipoGrao = new TipoGrao("Soja", 180.50);
+        ReflectionTestUtils.setField(tipoGrao, "id", 1L);
+        when(tipoGraoService.buscarPorId(1L)).thenReturn(tipoGrao);
+
+        mockMvc.perform(get("/api/tipos-grao/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.nome").value("Soja"));
+    }
+
+    @Test
     void atualizarComDadosValidosRetorna200() throws Exception {
         TipoGrao tipoGrao = new TipoGrao("Milho", 95.0);
         when(tipoGraoService.atualizar(1L, "Milho", 95.0)).thenReturn(tipoGrao);

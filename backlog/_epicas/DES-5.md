@@ -34,5 +34,6 @@ As histórias originais **"Desenho da arquitetura"** e **"Sugestão de expansão
 
 ## Estado atual (12/ago/26)
 
-5 histórias em `ready/` (autenticação, retentativa/idempotência, cobertura de testes,
-reescrever README, sugestão de teste de carga), 2 canceladas/substituídas.
+`des5-cobertura-testes` construída (96.88% de cobertura de linha, meta de ~90% superada) e
+em `qa/`, aguardando smoke test manual do usuário. Restam 4 em `ready/` (autenticação,
+retentativa/idempotência, reescrever README, sugestão de teste de carga); 2 canceladas/substituídas.

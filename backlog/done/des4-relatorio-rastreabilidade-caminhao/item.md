@@ -2,7 +2,7 @@
 id: des4-relatorio-rastreabilidade-caminhao
 title: "Relatório de rastreabilidade por caminhão"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: relatorios
 domain: DES-4
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
+| done | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
 
 > Depende de [des1-transacao-transporte](../des1-transacao-transporte/item.md) e
 > [des3-persistir-pesagem-estabilizada](../des3-persistir-pesagem-estabilizada/item.md).

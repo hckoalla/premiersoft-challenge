@@ -78,6 +78,17 @@ class FilialControllerTest {
     }
 
     @Test
+    void buscarPorIdQuandoExisteRetorna200() throws Exception {
+        Filial filial = new Filial("Matriz", "Sao Paulo", "SP");
+        ReflectionTestUtils.setField(filial, "id", 1L);
+        when(filialService.buscarPorId(1L)).thenReturn(filial);
+
+        mockMvc.perform(get("/api/filiais/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.nome").value("Matriz"));
+    }
+
+    @Test
     void atualizarComDadosValidosRetorna200() throws Exception {
         Filial filial = new Filial("Filial Sul", "Porto Alegre", "RS");
         when(filialService.atualizar(1L, "Filial Sul", "Porto Alegre", "RS")).thenReturn(filial);
