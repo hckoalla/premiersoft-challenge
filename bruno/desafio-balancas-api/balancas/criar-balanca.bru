@@ -12,18 +12,18 @@ post {
 
 body:json {
   {
-    "codigo": "BAL-01",
+    "codigo": "BAL-23",
     "tara": 500.0,
     "filialId": {{filialId}}
   }
+}
+
+assert {
+  res.status: eq 201
 }
 
 script:post-response {
   if (res.status === 201) {
     bru.setVar("balancaId", res.body.id);
   }
-}
-
-assert {
-  res.status: eq 201
 }

@@ -2,7 +2,7 @@
 id: des1-cadastro-filial
 title: "Cadastro de Filial"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| done | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > Como administrador do sistema, quero cadastrar, consultar, editar e remover filiais,
 > para que balanças (DES-1) e transações de transporte (DES-1) possam ser associadas a uma

@@ -1,0 +1,27 @@
+meta {
+  name: Criar Caminhão
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/caminhoes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "placa": "ABC1D23"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("caminhaoId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+}
