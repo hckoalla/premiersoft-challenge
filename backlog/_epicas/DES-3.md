@@ -40,7 +40,7 @@ e [SessaoBalancaTest](../../src/test/java/com/serasa/desafio/core/SessaoBalancaT
 (12/ago/26 — mesma exceção retroativa de DES-2).
 
 **Épica completa (12/ago/26):** persistência real implementada em
-[des3-persistir-pesagem-estabilizada](../qa/des3-persistir-pesagem-estabilizada/item.md) —
+[des3-persistir-pesagem-estabilizada](../done/des3-persistir-pesagem-estabilizada/item.md) —
 resolução de balança/transação de transporte, cálculo de peso líquido e custo da carga,
 fechamento automático da transação. Validado ponta a ponta contra MariaDB real. Os 3
 primeiros tópicos do PDF (Cadastros, Recepção, Persistência com Estabilização) estão

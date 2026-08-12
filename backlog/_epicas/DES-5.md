@@ -16,25 +16,25 @@ Corresponde ao tópico 5 do desafio — diferenciais, não bloqueiam a entrega d
 Refinado com o usuário (12/ago/26): apenas **autenticação das balanças** vira código; os
 outros 3 ficam como documentação/sugestão nesta rodada:
 
-1. **Autenticação das balanças** (código) — [des5-autenticacao-balancas](../qa/des5-autenticacao-balancas/item.md)
-2. **Retentativa/idempotência** (documentação, não implementado) — [des5-retentativa-idempotencia](../ready/des5-retentativa-idempotencia/item.md)
+1. **Autenticação das balanças** (código) — [des5-autenticacao-balancas](../done/des5-autenticacao-balancas/item.md)
+2. **Retentativa/idempotência** (documentação, não implementado) — [des5-retentativa-idempotencia](../done/des5-retentativa-idempotencia/item.md)
 
 Ampliado com o usuário (12/ago/26, segunda rodada): mais 3 histórias pra fechar o projeto —
 
-3. **Cobertura de testes unitários ~90%** (código, JaCoCo) — [des5-cobertura-testes](../ready/des5-cobertura-testes/item.md)
+3. **Cobertura de testes unitários ~90%** (código, JaCoCo) — [des5-cobertura-testes](../done/des5-cobertura-testes/item.md)
 4. **Reescrever o README** (documentação — arquitetura + o que foi entregue + sugestões de
-   expansão, tudo concentrado num só arquivo) — [des5-reescrever-readme](../ready/des5-reescrever-readme/item.md)
-5. **Sugestão de teste de carga/volume** (documentação, não implementado) — [des5-sugestao-teste-carga](../ready/des5-sugestao-teste-carga/item.md)
+   expansão, tudo concentrado num só arquivo) — [des5-reescrever-readme](../done/des5-reescrever-readme/item.md)
+5. **Sugestão de teste de carga/volume** (documentação, não implementado) — [des5-sugestao-teste-carga](../done/des5-sugestao-teste-carga/item.md)
 
 As histórias originais **"Desenho da arquitetura"** e **"Sugestão de expansão"** foram
-**canceladas/substituídas** por `des5-reescrever-readme`, que consolida os dois documentos
-`docs/*.md` planejados originalmente dentro do `README.md` — ver
-[des5-desenho-arquitetura](../cancelled/des5-desenho-arquitetura/item.md) e
-[des5-sugestao-expansao](../cancelled/des5-sugestao-expansao/item.md).
+**substituídas** por `des5-reescrever-readme`, que consolida os dois documentos `docs/*.md`
+planejados originalmente dentro do `README.md` — o conteúdo pedido por elas foi entregue lá,
+por isso aparecem como concluídas (não descartadas): ver
+[des5-desenho-arquitetura](../done/des5-desenho-arquitetura/item.md) e
+[des5-sugestao-expansao](../done/des5-sugestao-expansao/item.md).
 
 ## Estado atual (12/ago/26)
 
-`des5-cobertura-testes` (96.88% de cobertura de linha) e `des5-autenticacao-balancas`
-(401/403 no endpoint de recepção) construídas, em `qa/`, aguardando smoke test manual do
-usuário. Restam 3 em `ready/` (retentativa/idempotência, reescrever README, sugestão de
-teste de carga); 2 canceladas/substituídas.
+**Épica completa** — as 5 histórias (autenticação, cobertura de testes, README, retentativa/
+idempotência, sugestão de teste de carga) e as 2 substituídas por `des5-reescrever-readme`
+(desenho de arquitetura, sugestão de expansão) todas em `done/`, aprovadas pelo usuário.

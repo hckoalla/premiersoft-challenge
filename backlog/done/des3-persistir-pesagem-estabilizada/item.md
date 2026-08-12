@@ -2,7 +2,7 @@
 id: des3-persistir-pesagem-estabilizada
 title: "Persistir a pesagem quando o peso estabilizar"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: dominio
 domain: DES-3
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-3](../../_epicas/DES-3.md) · Persistência com Estabilização | dominio |
+| done | P0 | [DES-3](../../_epicas/DES-3.md) · Persistência com Estabilização | dominio |
 
 > Depende de todas as histórias de [DES-1](../../_epicas/DES-1.md) (Caminhão, Filial,
 > Balança, Tipo de Grão, Transação de Transporte).

@@ -2,7 +2,7 @@
 id: des5-retentativa-idempotencia
 title: "Retentativa e idempotência nas requisições da balança (sugestão, não implementado)"
 type: spike
-status: ready
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Decisão do refinamento (12/ago/26): este diferencial fica **só como sugestão
 > documentada**, sem implementação — priorizado abaixo de
@@ -38,3 +38,7 @@ proteção "de fato" já é a máquina de estados de DES-3.
   faltaria pra retentativa de verdade (ex: a balança guardar localmente a última leitura
   enviada com sucesso e reenviar em caso de falha de rede, com um identificador de sequência
   pra o servidor descartar reenvios da mesma leitura já processada).
+
+## Progresso (12/ago/26)
+Documentado na seção "Sugestões de expansão" do [README.md](../../../README.md#retentativa-e-idempotência-do-lado-da-balança),
+junto com `des5-reescrever-readme`.

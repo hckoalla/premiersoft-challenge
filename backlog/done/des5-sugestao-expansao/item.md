@@ -2,7 +2,7 @@
 id: des5-sugestao-expansao
 title: "Sugestão de como expandir e melhorar o processo"
 type: spike
-status: cancelled
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,11 +16,13 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| cancelled | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
-> **Substituída (12/ago/26)** por [des5-reescrever-readme](../../ready/des5-reescrever-readme/item.md):
-> decisão do refinamento foi concentrar toda a documentação (arquitetura + sugestões) no
-> `README.md` em vez de um `docs/sugestoes-expansao.md` separado.
+> **Concluída via [des5-reescrever-readme](../done/des5-reescrever-readme/item.md)
+> (12/ago/26)**: decisão do refinamento foi concentrar toda a documentação (arquitetura +
+> sugestões) na seção ["Sugestões de expansão"](../../../README.md#sugestões-de-expansão) do
+> `README.md`, em vez de um `docs/sugestoes-expansao.md` separado — o conteúdo pedido abaixo
+> foi entregue lá.
 
 > Como avaliador do desafio, quero ver sugestões concretas de próximos passos, pra entender
 > que a solução foi pensada além do escopo mínimo entregue.
