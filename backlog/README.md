@@ -117,3 +117,11 @@ test-first). Ver `_epicas/DES-2.md` e `_epicas/DES-3.md` para o estado real de c
   `CHAR`, mesmo pra campos de tamanho fixo como `uf`. Escrever a migração pensando no que o
   Hibernate vai comparar, não só no que é "mais correto" em SQL puro — ou testar cedo (é
   exatamente pra isso que serve o `BalancaRepositoryIT` rodando de verdade contra o MariaDB).
+- **Teste manual via `curl` contra o banco de dev pode deixar resíduo que quebra `*IT.java`
+  depois**: os testes de integração rodam contra o MariaDB persistente do `docker-compose`
+  (não efêmero — ver gotcha do Testcontainers acima), e `@DataJpaTest` só isola a própria
+  transação do teste, não limpa dado que já existia antes. Se um teste de integração falhar
+  com `Duplicate entry` pra um valor que "não devia estar lá", provavelmente é resíduo de
+  teste manual anterior — inspecionar com
+  `docker exec desafio-balancas-mariadb mariadb -udesafio -pdesafio desafio_balancas -e "SELECT ..."`
+  e limpar a linha, ou resetar tudo com `docker compose down -v && docker compose up -d`.

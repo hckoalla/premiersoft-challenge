@@ -1,0 +1,15 @@
+meta {
+  name: Remover Tipo de Grão
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/tipos-grao/{{tipoGraoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

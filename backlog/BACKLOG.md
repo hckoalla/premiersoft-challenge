@@ -8,10 +8,10 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 10 |
+| ready | 9 |
 | in-progress | 0 |
 | qa | 3 |
-| done | 1 |
+| done | 2 |
 | cancelled | 0 |
 | fase2 | 0 |
 | blocked | 0 |
@@ -19,8 +19,8 @@
 ## Por épica
 
 ### [DES-1](_epicas/DES-1.md) · Cadastros
-- [ready] des1-cadastro-tipo-grao — P0
-- [qa] des1-cadastro-caminhao — P0 (aguardando smoke test manual do usuário)
+- [qa] des1-cadastro-tipo-grao — P0 (aguardando smoke test manual do usuário)
+- [done] des1-cadastro-caminhao — P0
 - [done] des1-cadastro-filial — P0
 - [qa] des1-cadastro-balanca — P0 (aguardando smoke test manual do usuário)
 - [ready] des1-transacao-transporte — P0

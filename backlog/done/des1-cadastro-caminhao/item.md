@@ -2,7 +2,7 @@
 id: des1-cadastro-caminhao
 title: "Cadastro de Caminhão"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| done | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > Como administrador do sistema, quero cadastrar, consultar, editar e remover caminhões,
 > para que uma Transação de Transporte (DES-1) e uma leitura de balança (DES-2/DES-3) possam

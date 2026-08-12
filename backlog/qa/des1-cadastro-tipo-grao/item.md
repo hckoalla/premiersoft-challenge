@@ -2,7 +2,7 @@
 id: des1-cadastro-tipo-grao
 title: "Cadastro de Tipo de Grão"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > Como administrador do sistema, quero cadastrar, consultar, editar e remover tipos de grão,
 > para que as pesagens (DES-3) e os relatórios (DES-4) tenham de onde resolver o preço de
@@ -49,3 +49,19 @@ crescente, usada só em reports.
 - Entidade JPA `TipoGrao` (`id`, `nome`, `precoCompraPorTonelada`).
 - Repository Spring Data JPA padrão + controller REST com os 4 verbos.
 - TDD: testes de repository (persistência) e de controller (contrato REST + validação).
+
+## Progresso
+Concluído em 12/ago/26:
+- `TipoGraoService`/`TipoGraoController`/DTOs, migração `V4__create_tipo_grao.sql`.
+- Bloqueio de remoção por Transação de Transporte **não implementado ainda** — essa entidade
+  não existe até `des1-transacao-transporte`. Quando a FK for adicionada lá, o bloqueio passa
+  a valer automaticamente (mesmo padrão de `FilialEmUsoException`), sem precisar voltar
+  nesta história.
+- 13 testes novos (service, controller, integração contra MariaDB real) — 79 no total no
+  projeto.
+- Validado manualmente via `curl`: CRUD completo + os 3 casos de erro (preço zero → 400,
+  nome em branco → 400, não encontrado → 404).
+- Chamadas de exemplo no Bruno em `bruno/desafio-balancas-api/tipos-grao/`.
+- Com esta história, 4 dos 5 cadastros de DES-1 têm CRUD implementado (Caminhão, Tipo de
+  Grão, Filial, Balança). Falta só `des1-transacao-transporte` (ainda em `ready/`) pra fechar
+  a épica por completo — é a próxima peça, e desbloqueia DES-3.
