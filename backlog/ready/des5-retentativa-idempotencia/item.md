@@ -32,8 +32,8 @@ ser implementada no firmware do ESP32 — fora do controle deste backend. Do lad
 proteção "de fato" já é a máquina de estados de DES-3.
 
 ## Critérios de aceitação
-- Documentar em `docs/sugestoes-expansao.md` (ver
-  [des5-sugestao-expansao](../des5-sugestao-expansao/item.md)): por que a garantia de
+- Documentar na seção "Sugestões de expansão" do README (ver
+  [des5-reescrever-readme](../des5-reescrever-readme/item.md)): por que a garantia de
   "exatamente uma vez" já vem de graça da máquina de estados de estabilização, e o que
   faltaria pra retentativa de verdade (ex: a balança guardar localmente a última leitura
   enviada com sucesso e reenviar em caso de falha de rede, com um identificador de sequência

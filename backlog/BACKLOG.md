@@ -1,19 +1,18 @@
 # Backlog — visão geral
 
 > View gerada — não editar à mão. Atualize movendo pastas entre `refining/`, `ready/`,
-> `in-progress/`, `qa/`, `done/`, e as bandejas `cancelled/`, `fase2/`, `blocked/`.
+> `in-progress/`, `qa/`, `done/`, e as bandejas `cancelled/`, `blocked/`.
 
 ## Contagem por estado
 
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 7 |
+| ready | 8 |
 | in-progress | 0 |
-| qa | 3 |
+| qa | 4 |
 | done | 4 |
-| cancelled | 0 |
-| fase2 | 0 |
+| cancelled | 2 |
 | blocked | 0 |
 
 ## Por épica
@@ -32,12 +31,15 @@
 - [qa] des3-persistir-pesagem-estabilizada — P0 (aguardando smoke test manual do usuário)
 
 ### [DES-4](_epicas/DES-4.md) · Relatórios/Estatísticas
-- [ready] des4-relatorio-custo-margem-por-tipo-grao — P1
+- [qa] des4-relatorio-custo-margem-por-tipo-grao — P1 (aguardando smoke test manual do usuário)
 - [ready] des4-relatorio-volume-por-filial-balanca-periodo — P1
 - [ready] des4-relatorio-rastreabilidade-caminhao — P1
 
 ### [DES-5](_epicas/DES-5.md) · Extras (Diferenciais)
 - [ready] des5-autenticacao-balancas — P2 (código)
-- [ready] des5-desenho-arquitetura — P3 (documentação)
-- [ready] des5-sugestao-expansao — P3 (documentação)
+- [ready] des5-reescrever-readme — P2 (documentação — substitui des5-desenho-arquitetura + des5-sugestao-expansao)
+- [ready] des5-cobertura-testes — P1 (código, JaCoCo, ~90%)
 - [ready] des5-retentativa-idempotencia — P3 (documentação, não implementado)
+- [ready] des5-sugestao-teste-carga — P3 (documentação, não implementado)
+- [cancelled] des5-desenho-arquitetura — substituída por des5-reescrever-readme
+- [cancelled] des5-sugestao-expansao — substituída por des5-reescrever-readme
