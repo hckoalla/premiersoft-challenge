@@ -16,7 +16,7 @@ Corresponde ao tópico 5 do desafio — diferenciais, não bloqueiam a entrega d
 Refinado com o usuário (12/ago/26): apenas **autenticação das balanças** vira código; os
 outros 3 ficam como documentação/sugestão nesta rodada:
 
-1. **Autenticação das balanças** (código) — [des5-autenticacao-balancas](../ready/des5-autenticacao-balancas/item.md)
+1. **Autenticação das balanças** (código) — [des5-autenticacao-balancas](../qa/des5-autenticacao-balancas/item.md)
 2. **Retentativa/idempotência** (documentação, não implementado) — [des5-retentativa-idempotencia](../ready/des5-retentativa-idempotencia/item.md)
 
 Ampliado com o usuário (12/ago/26, segunda rodada): mais 3 histórias pra fechar o projeto —
@@ -34,6 +34,7 @@ As histórias originais **"Desenho da arquitetura"** e **"Sugestão de expansão
 
 ## Estado atual (12/ago/26)
 
-`des5-cobertura-testes` construída (96.88% de cobertura de linha, meta de ~90% superada) e
-em `qa/`, aguardando smoke test manual do usuário. Restam 4 em `ready/` (autenticação,
-retentativa/idempotência, reescrever README, sugestão de teste de carga); 2 canceladas/substituídas.
+`des5-cobertura-testes` (96.88% de cobertura de linha) e `des5-autenticacao-balancas`
+(401/403 no endpoint de recepção) construídas, em `qa/`, aguardando smoke test manual do
+usuário. Restam 3 em `ready/` (retentativa/idempotência, reescrever README, sugestão de
+teste de carga); 2 canceladas/substituídas.

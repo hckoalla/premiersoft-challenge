@@ -60,4 +60,14 @@ public class CadastroExceptionHandler {
     public ResponseEntity<Map<String, String>> tratarTransacaoFechada(TransacaoFechadaException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
     }
+
+    @ExceptionHandler(TokenInvalidoException.class)
+    public ResponseEntity<Map<String, String>> tratarTokenInvalido(TokenInvalidoException ex) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(BalancaDivergenteException.class)
+    public ResponseEntity<Map<String, String>> tratarBalancaDivergente(BalancaDivergenteException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("erro", ex.getMessage()));
+    }
 }

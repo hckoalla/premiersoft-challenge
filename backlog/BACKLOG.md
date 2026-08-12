@@ -8,9 +8,9 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 5 |
+| ready | 4 |
 | in-progress | 0 |
-| qa | 4 |
+| qa | 5 |
 | done | 7 |
 | cancelled | 2 |
 | blocked | 0 |
@@ -37,7 +37,7 @@
 - [done] des4-relatorio-rastreabilidade-caminhao — P1
 
 ### [DES-5](_epicas/DES-5.md) · Extras (Diferenciais)
-- [ready] des5-autenticacao-balancas — P2 (código)
+- [qa] des5-autenticacao-balancas — P2 (código, 401/403 no endpoint de recepção — aguardando smoke test manual do usuário)
 - [ready] des5-reescrever-readme — P2 (documentação — substitui des5-desenho-arquitetura + des5-sugestao-expansao)
 - [qa] des5-cobertura-testes — P1 (código, JaCoCo, 96.88% — aguardando smoke test manual do usuário)
 - [ready] des5-retentativa-idempotencia — P3 (documentação, não implementado)

@@ -25,5 +25,6 @@ assert {
 script:post-response {
   if (res.status === 201) {
     bru.setVar("balancaId", res.body.id);
+    bru.setVar("balancaToken", res.body.token);
   }
 }
