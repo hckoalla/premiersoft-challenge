@@ -72,5 +72,5 @@ Concluído em 12/ago/26:
 - Chamadas de exemplo no Bruno em `bruno/desafio-balancas-api/balancas/` (criar, listar,
   buscar, atualizar, remover) — variável `filialId` no ambiente `local.bru`, precisa apontar
   pra uma Filial existente (sem CRUD de Filial ainda, semear direto no banco).
-- No caminho: configurado Maven Toolchains (build sempre usa JDK 17, independente do
-  `JAVA_HOME` do ambiente) e Maven Failsafe (`*IT.java` só roda em `mvn verify`).
+- No caminho: configurado Maven Failsafe (`*IT.java` só roda em `mvn verify`). Por questões
+  de ambiente, o projeto segue apenas com Java 17 (ver `backlog/README.md#gotchas-conhecidos`).

@@ -95,18 +95,9 @@ test-first). Ver `_epicas/DES-2.md` e `_epicas/DES-3.md` para o estado real de c
 
 ## Gotchas conhecidos
 
-- **Mockito/Byte Buddy não funcionam na JDK 25 nessa máquina**: testado com Mockito 5.18.0
-  (versão com suporte real a JDK 25) e ainda assim quebra — o Byte Buddy não consegue
-  resolver a versão dessa build específica da JDK 25 Oracle (25.0.4) pra fazer o self-attach
-  do agente de instrumentação (`Unknown Java version: 0`), nem com
-  `-Djdk.attach.allowAttachSelf=true`. Não é config de projeto, é incompatibilidade de
-  ferramenta com essa build de JDK — não tem como contornar sem trocar de JDK pra rodar o
-  build. **Decisão (12/ago/26):** em vez de Maven Toolchains (ficou descartado — usuário
-  preferiu não ter um plugin extra/config adicional no `pom.xml`), o `JAVA_HOME` da máquina
-  foi trocado globalmente pra apontar pra JDK 17. **Setup necessário em máquina nova:**
-  instalar JDK 17 e apontar `JAVA_HOME` do sistema pra ela — sem isso, `mvn test`/`verify`/
-  `spring-boot:run` tentam usar a JDK padrão da máquina e podem esbarrar no mesmo bug do
-  Mockito se ela for uma JDK 25 com o mesmo problema.
+- **Por questões de ambiente, o projeto segue apenas com Java 17**: `JAVA_HOME` do sistema
+  precisa apontar pra uma JDK 17. Setup necessário em máquina nova: instalar JDK 17 e ajustar
+  `JAVA_HOME`.
 - **Testcontainers não sobe nenhum container nesse ambiente** (`Could not find a valid Docker
   environment`, `BadRequestException Status 400`, mesmo com `docker`/`docker compose` funcionando
   normalmente pela CLI): a lib Java do Testcontainers não fala com o named pipe do Docker

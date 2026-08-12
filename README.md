@@ -6,10 +6,9 @@ em [CLAUDE.md](CLAUDE.md). Histórico de prompts de IA em [ia/prompts.md](ia/pro
 ## Como rodar o projeto
 
 Pré-requisitos:
-- **JDK 17** instalado, com `JAVA_HOME` do sistema apontando pra ela (não só uma JDK 17
-  qualquer no PATH — o Maven lê `JAVA_HOME`). Necessário porque Mockito/Byte Buddy têm um bug
-  de compatibilidade com JDK 25 nesta stack — detalhe em
-  [backlog/README.md](backlog/README.md#gotchas-conhecidos).
+- **JDK 17** instalado, com `JAVA_HOME` do sistema apontando pra ela — por questões de
+  ambiente, o projeto segue apenas com Java 17 (detalhe em
+  [backlog/README.md](backlog/README.md#gotchas-conhecidos)).
 - **Maven** instalado (`mvn` no PATH).
 - **Docker** + **Docker Compose**.
 

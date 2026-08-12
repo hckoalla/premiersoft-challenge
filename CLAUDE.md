@@ -55,10 +55,9 @@ antes da implementação. Suíte: JUnit 5 + Spring Boot Test (`spring-boot-start
 
 ## Gotchas conhecidos
 
-- **Mockito/Byte Buddy não funcionam na JDK 25 desse ambiente** (nem com a versão mais nova
-  do Mockito) — `JAVA_HOME` do sistema precisa apontar pra uma JDK 17 (decisão do usuário,
-  12/ago/26 — trocado globalmente na máquina em vez de usar Maven Toolchains). Detalhe
-  completo em [backlog/README.md](backlog/README.md#gotchas-conhecidos).
+- **Por questões de ambiente, o projeto segue apenas com Java 17** — `JAVA_HOME` do sistema
+  precisa apontar pra uma JDK 17. Detalhe em
+  [backlog/README.md](backlog/README.md#gotchas-conhecidos).
 - **`gh pr create`/`gh pr merge` falham com "you are not logged into any github hosts"**: o
   `gh` CLI não está autenticado neste ambiente (separado das credenciais do `git push`, que
   funcionam via Credential Manager). Rodar `gh auth login` numa sessão interativa antes de
