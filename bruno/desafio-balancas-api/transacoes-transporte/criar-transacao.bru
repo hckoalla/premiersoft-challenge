@@ -1,0 +1,29 @@
+meta {
+  name: Criar Transação de Transporte
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/transacoes-transporte
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "caminhaoId": {{caminhaoId}},
+    "tipoGraoId": {{tipoGraoId}},
+    "filialId": {{filialId}}
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("transacaoId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+}

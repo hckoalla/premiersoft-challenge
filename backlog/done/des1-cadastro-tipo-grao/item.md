@@ -2,7 +2,7 @@
 id: des1-cadastro-tipo-grao
 title: "Cadastro de Tipo de Grão"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| done | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > Como administrador do sistema, quero cadastrar, consultar, editar e remover tipos de grão,
 > para que as pesagens (DES-3) e os relatórios (DES-4) tenham de onde resolver o preço de

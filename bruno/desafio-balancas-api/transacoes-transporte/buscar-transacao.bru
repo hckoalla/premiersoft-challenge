@@ -1,0 +1,15 @@
+meta {
+  name: Buscar Transação por ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/transacoes-transporte/{{transacaoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Atualizar Transação (só enquanto aberta)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/transacoes-transporte/{{transacaoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "caminhaoId": {{caminhaoId}},
+    "tipoGraoId": {{tipoGraoId}},
+    "filialId": {{filialId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+}
