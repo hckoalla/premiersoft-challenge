@@ -1,19 +1,18 @@
 # Backlog — visão geral
 
 > View gerada — não editar à mão. Atualize movendo pastas entre `refining/`, `ready/`,
-> `in-progress/`, `qa/`, `done/`, e as bandejas `cancelled/`, `fase2/`, `blocked/`.
+> `in-progress/`, `qa/`, `done/`, e as bandejas `cancelled/`, `blocked/`.
 
 ## Contagem por estado
 
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 7 |
+| ready | 6 |
 | in-progress | 0 |
-| qa | 3 |
+| qa | 4 |
 | done | 4 |
 | cancelled | 0 |
-| fase2 | 0 |
 | blocked | 0 |
 
 ## Por épica
@@ -32,7 +31,7 @@
 - [qa] des3-persistir-pesagem-estabilizada — P0 (aguardando smoke test manual do usuário)
 
 ### [DES-4](_epicas/DES-4.md) · Relatórios/Estatísticas
-- [ready] des4-relatorio-custo-margem-por-tipo-grao — P1
+- [qa] des4-relatorio-custo-margem-por-tipo-grao — P1 (aguardando smoke test manual do usuário)
 - [ready] des4-relatorio-volume-por-filial-balanca-periodo — P1
 - [ready] des4-relatorio-rastreabilidade-caminhao — P1
 

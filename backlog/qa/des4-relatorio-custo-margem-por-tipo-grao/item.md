@@ -2,7 +2,7 @@
 id: des4-relatorio-custo-margem-por-tipo-grao
 title: "Relatório de custo e margem por tipo de grão"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: relatorios
 domain: DES-4
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
+| qa | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
 
 > Depende de [des1-cadastro-tipo-grao](../des1-cadastro-tipo-grao/item.md) e
 > [des3-persistir-pesagem-estabilizada](../des3-persistir-pesagem-estabilizada/item.md).
@@ -60,3 +60,18 @@ calculada sob demanda, não armazenada.
   memória).
 - TDD: testar a fórmula isoladamente (múltiplos grãos, 1 grão só, todos empatados) antes de
   integrar com a query real.
+
+## Progresso
+Concluído em 12/ago/26:
+- `CalculadoraMargem` (função pura, testada isolada: 5 testes) + `RelatorioTipoGraoService`
+  (monta o relatório combinando `TipoGraoRepository.findAll()` com a agregação) +
+  `RelatorioTipoGraoController` (`GET /api/relatorios/tipos-grao`).
+- Agregação via query JPQL com constructor expression
+  (`PesagemRepository.agregarPorTipoGrao()`), projetando direto pra um record
+  (`AgregadoPesagemPorTipoGrao`) em vez de `Object[]` cru.
+- 16 testes novos (fórmula isolada, serviço com mocks, controller, integração contra MariaDB
+  real) — 122 no total no projeto.
+- Validado manualmente via `curl`: grão com pesagem ficou com a margem mínima (mais
+  abundante), dois grãos sem pesagem empataram na margem máxima — bate com a fórmula.
+  Dados de teste limpos ao final.
+- Chamada de exemplo no Bruno em `bruno/desafio-balancas-api/relatorios/`.

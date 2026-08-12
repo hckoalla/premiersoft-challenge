@@ -23,7 +23,7 @@ com IA.
 
 Vive em `backlog/`, versionado em git, modelo **folder-as-state** (mesmo conceito usado no
 `balatro-exe-editor`, adaptado): o estado de cada item é a pasta onde ele vive
-(`refining → ready → in-progress → qa → done`, + bandejas `cancelled`, `fase2`, `blocked`).
+(`refining → ready → in-progress → qa → done`, + bandejas `cancelled`, `blocked`).
 Uma épica (`DES-<n>`) por tópico do PDF do desafio. Convenção completa e taxonomia de
 `sistema` (`infra | api | dominio | persistencia | relatorios`) em
 [backlog/README.md](backlog/README.md) — ler antes de mexer no backlog.

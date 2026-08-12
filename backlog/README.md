@@ -13,7 +13,6 @@ backlog/
   _epicas/<ID>.md           ← as épicas (uma por tópico do PDF do desafio)
   <estado>/<ID>/item.md     ← 1 item = 1 pasta. A pasta = o estado.
   <estado>/.gitkeep         ← para o git preservar as pastas de estado mesmo vazias
-  fase2/                    ← BANDEJA (não é um estado)
   blocked/                  ← BANDEJA (não é um estado)
   cancelled/                ← BANDEJA (não é um estado)
 ```
@@ -41,7 +40,6 @@ automatizados passando é o máximo que o trabalho de código sozinho pode decla
 | Bandeja | Significado |
 |---|---|
 | `cancelled` | Descartada / substituída. Terminal. |
-| `fase2` | Escopo entendido, conscientemente adiado pra depois do MVP do desafio. |
 | `blocked` | Escopo entendido, mas travada por uma dependência concreta ainda não resolvida. |
 
 **Mudar de estado** = mover a pasta pro novo estado + atualizar `status:` no frontmatter,
