@@ -102,6 +102,12 @@ Concluído em 12/ago/26:
   ESP32 simuladas via `curl` até estabilizar → conferido direto no banco que a pesagem foi
   gravada com os valores certos (peso líquido e custo batendo com a fórmula) e a transação
   fechou sozinha. Dados de teste limpos ao final.
+- Chamadas de exemplo no Bruno em `bruno/desafio-balancas-api/pesagem/` — 20 requisições
+  sequenciais (`leitura-01.bru`...`leitura-20.bru`, tamanho da janela de estabilização)
+  simulando o ESP32, pra rodar via Bruno Runner. Preferi arquivos sequenciais simples a
+  `bru.runRequest()` em loop — tem bug conhecido de travar o app do Bruno em certas versões.
+  Validado disparando o conteúdo exato dos 20 arquivos via `curl` contra fixtures novas: peso
+  bruto médio 32000kg, líquido 31500kg, custo 5670 — bate com a fórmula.
 - **Isso fecha o núcleo do desafio** — os 3 primeiros tópicos do PDF (Cadastros, Recepção,
   Persistência com Estabilização) estão implementados e testados. Próximo: DES-4
   (Relatórios), agora com dado real pra reportar.

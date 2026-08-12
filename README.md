@@ -27,6 +27,15 @@ Chamadas de exemplo prontas em [bruno/desafio-balancas-api/](bruno/desafio-balan
 igual). Rode "Criar Filial" antes de "Criar Balança" — o `filialId` é preenchido
 automaticamente na variável de ambiente a partir da resposta.
 
+Pra testar a estabilização e persistência da pesagem (DES-3) de ponta a ponta: crie os
+cadastros com os valores padrão das requisições (Filial, Balança `BAL-01`, Caminhão
+`ABC1D23`, Tipo de Grão), abra uma "Criar Transação de Transporte" pra esse caminhão/grão, e
+rode a pasta [`bruno/desafio-balancas-api/pesagem/`](bruno/desafio-balancas-api/pesagem/)
+inteira (Bruno Runner, executa as 20 leituras em sequência — é o tamanho da janela de
+estabilização) simulando o ESP32. A 20ª leitura estabiliza; confira o resultado direto no
+banco (`SELECT * FROM pesagem`) — ainda não existe endpoint de consulta pra pesagem (isso é
+DES-4).
+
 # Expansão
 
 - Uso de Redis ao inves de manter de memoria;

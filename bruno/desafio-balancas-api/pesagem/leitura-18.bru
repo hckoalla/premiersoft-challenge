@@ -1,0 +1,23 @@
+meta {
+  name: Leitura 18 de 20
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/api/balancas/leituras
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "BAL-01",
+    "plate": "ABC1D23",
+    "weight": 31999.5
+  }
+}
+
+assert {
+  res.status: eq 202
+}
