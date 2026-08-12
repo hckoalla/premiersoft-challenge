@@ -2,7 +2,7 @@
 id: des5-reescrever-readme
 title: "Reescrever o README com tudo que o projeto alcança + arquitetura + sugestões de expansão"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero abrir o README e entender rapidamente o que o projeto
 > resolve, como rodar, o que já foi entregue e como a solução foi pensada — sem precisar
@@ -30,8 +30,8 @@ técnicas relevantes (janela deslizante vs. Redis, cálculo de margem, decisão 
 armazenar `quantidadeDisponivel`) só existem espalhadas no histórico de commits/backlog.
 
 Esta história **substitui** as duas histórias de documentação que existiam separadas —
-[des5-desenho-arquitetura](../../cancelled/des5-desenho-arquitetura/item.md) e
-[des5-sugestao-expansao](../../cancelled/des5-sugestao-expansao/item.md) — que previam
+[des5-desenho-arquitetura](../des5-desenho-arquitetura/item.md) e
+[des5-sugestao-expansao](../des5-sugestao-expansao/item.md) — que previam
 arquivos `docs/arquitetura.md` e `docs/sugestoes-expansao.md` separados. Decisão do
 refinamento (12/ago/26): concentrar tudo no `README.md` em vez de fragmentar em `docs/`,
 porque é o primeiro (e provavelmente único) arquivo que um avaliador externo vai abrir.
@@ -73,8 +73,8 @@ porque é o primeiro (e provavelmente único) arquivo que um avaliador externo v
   (`PesagemEstabilizadaListener`) e por quê, decisão de não armazenar `quantidadeDisponivel`
   como contador, e a limitação conhecida de escala horizontal (estado em memória).
 - Seção Sugestões de expansão absorve o conteúdo de
-  [des5-retentativa-idempotencia](../../ready/des5-retentativa-idempotencia/item.md) e
-  [des5-sugestao-teste-carga](../../ready/des5-sugestao-teste-carga/item.md) — as duas
+  [des5-retentativa-idempotencia](../des5-retentativa-idempotencia/item.md) e
+  [des5-sugestao-teste-carga](../des5-sugestao-teste-carga/item.md) — as duas
   histórias têm como único critério de aceite "documentar nessa seção do README", então
   ficam concluídas junto com esta.
 - Seção "O que foi entregue" reflete o estado real do backlog no momento da escrita

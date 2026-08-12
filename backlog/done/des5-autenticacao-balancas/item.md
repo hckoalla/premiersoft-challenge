@@ -19,7 +19,7 @@ updated: "12/ago/26"
 | done | P2 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | api |
 
 > Depende de [des1-cadastro-balanca](../des1-cadastro-balanca/item.md) (campo `token`) e de
-> [des2-endpoint-recepcao-leituras](../../qa/des2-endpoint-recepcao-leituras/item.md).
+> [des2-endpoint-recepcao-leituras](../des2-endpoint-recepcao-leituras/item.md).
 
 > Como empresa, quero que o endpoint de recepção só aceite leituras de balanças cadastradas
 > e autenticadas, pra que ninguém injete pesagens falsas se descobrir a URL do endpoint.

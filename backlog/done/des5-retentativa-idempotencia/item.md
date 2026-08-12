@@ -2,7 +2,7 @@
 id: des5-retentativa-idempotencia
 title: "Retentativa e idempotência nas requisições da balança (sugestão, não implementado)"
 type: spike
-status: qa
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Decisão do refinamento (12/ago/26): este diferencial fica **só como sugestão
 > documentada**, sem implementação — priorizado abaixo de

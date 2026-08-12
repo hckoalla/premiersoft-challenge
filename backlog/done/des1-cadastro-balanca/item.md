@@ -2,7 +2,7 @@
 id: des1-cadastro-balanca
 title: "Cadastro de Balança"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| done | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > **Nota de implementação (12/ago/26):** Balança tem FK obrigatória pra Filial, e
 > `des1-cadastro-filial` ainda não foi implementado. Decisão: criar só a entidade JPA
@@ -43,7 +43,7 @@ refinamento de 12/ago/26.
 - Campos: `codigo` (String, único, obrigatório), `tara`, `filial` (relacionamento
   obrigatório com uma Filial existente), `token` (String, gerado automaticamente na
   criação — usado pra autenticação da balança em
-  [des5-autenticacao-balancas](../../ready/des5-autenticacao-balancas/item.md)).
+  [des5-autenticacao-balancas](../../done/des5-autenticacao-balancas/item.md)).
 - `tara` >= 0 (validação).
 - Tentativa de cadastrar `codigo` duplicado é rejeitada.
 - Tentativa de associar a uma filial inexistente é rejeitada.

@@ -2,7 +2,7 @@
 id: des5-sugestao-teste-carga
 title: "Sugestão de teste de carga/volume para os endpoints (documentação, não implementado)"
 type: spike
-status: qa
+status: done
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| done | P3 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero ver que a solução foi pensada pra volume real de
 > tráfego (várias balanças enviando a cada 100ms), mesmo que o teste de carga em si não

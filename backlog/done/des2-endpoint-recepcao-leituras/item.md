@@ -2,7 +2,7 @@
 id: des2-endpoint-recepcao-leituras
 title: "Endpoint de recepção das leituras das balanças"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: api
 domain: DES-2
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-2](../../_epicas/DES-2.md) · Recepção dos Dados das Balanças | api |
+| done | P0 | [DES-2](../../_epicas/DES-2.md) · Recepção dos Dados das Balanças | api |
 
 > Como balança (ESP32), quero enviar minhas leituras de peso via HTTP sem esperar resposta,
 > para que o servidor central processe a estabilização mesmo com várias balanças enviando ao
