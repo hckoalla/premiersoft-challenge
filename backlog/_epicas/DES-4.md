@@ -15,14 +15,12 @@ Diferente das outras épicas, o próprio enunciado deixa o escopo em aberto — 
 fechada de campos ou telas pedidas. Refinado com o usuário (12/ago/26) pra 3 eixos:
 
 1. **Custo e margem por tipo de grão** — [des4-relatorio-custo-margem-por-tipo-grao](../done/des4-relatorio-custo-margem-por-tipo-grao/item.md)
-2. **Volume por filial/balança/período** — [des4-relatorio-volume-por-filial-balanca-periodo](../qa/des4-relatorio-volume-por-filial-balanca-periodo/item.md)
-3. **Rastreabilidade por caminhão** — [des4-relatorio-rastreabilidade-caminhao](../qa/des4-relatorio-rastreabilidade-caminhao/item.md)
+2. **Volume por filial/balança/período** — [des4-relatorio-volume-por-filial-balanca-periodo](../done/des4-relatorio-volume-por-filial-balanca-periodo/item.md)
+3. **Rastreabilidade por caminhão** — [des4-relatorio-rastreabilidade-caminhao](../done/des4-relatorio-rastreabilidade-caminhao/item.md)
 
 Ficou fora do escopo (conscientemente, sem história aberta pra isso): saúde operacional das
 balanças (tempo médio de estabilização, taxa de rejeição de leituras).
 
 ## Estado atual (12/ago/26)
 
-As 3 histórias construídas em TDD. `des4-relatorio-custo-margem-por-tipo-grao` já aprovada
-pelo usuário (`done/`); as outras duas em `qa/`, aguardando smoke test manual. Épica
-completa do lado do desenvolvimento.
+**Épica completa** — as 3 histórias construídas em TDD e aprovadas pelo usuário (`done/`).

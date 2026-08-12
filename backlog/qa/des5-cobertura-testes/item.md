@@ -2,7 +2,7 @@
 id: des5-cobertura-testes
 title: "Cobertura de testes unitários (~90%)"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: infra
 domain: DES-5
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P1 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
+| qa | P1 | [DES-5](../../_epicas/DES-5.md) · Extras (Diferenciais) | infra |
 
 > Como avaliador do desafio, quero ver a cobertura de testes medida e alta, para confirmar
 > que o TDD praticado ao longo do projeto realmente resultou numa suíte confiável, não só em
@@ -47,3 +47,25 @@ Essa história fecha esse ciclo: mede, acha os buracos reais, e fecha os que imp
   triviais (já cobertas indiretamente pelos testes de controller/service) têm 100% de graça;
   o esforço real vai pra branches condicionais em services (validações, casos de erro) que
   não tiveram um teste dedicado ainda.
+
+## Progresso (12/ago/26)
+- `jacoco-maven-plugin` 0.8.12 no `pom.xml`, `prepare-agent` (fase `initialize`) + `report`
+  (fase `test`) — `mvn test` já gera `target/site/jacoco/index.html`, sem precisar de
+  `mvn verify`.
+- Cobertura de partida (antes de fechar lacunas): **95.22%** de linha — o projeto já estava
+  bem coberto por causa do TDD praticado desde o início. `BRANCH_MISSED` era **zero** em
+  todas as classes com lacuna, ou seja, nenhum `if`/validação sem teste — as lacunas reais
+  eram **métodos inteiros nunca exercitados**, não branches esquecidos.
+- Análise por método (via `jacoco.xml`) achou 8 lacunas reais, todas do mesmo padrão: os 5
+  endpoints `GET /{id}` (Balança, Tipo de Grão, Filial, Caminhão, Transação de Transporte)
+  só tinham teste do caminho de erro (404), nunca do caminho de sucesso (200) — e o
+  `PUT /api/transacoes-transporte/{id}` só tinha teste do caso "fechada → 409", nunca do
+  "atualiza com sucesso → 200". Além disso, `BalancaService.listar()` nunca tinha teste
+  unitário direto (só indiretamente via `BalancaControllerTest`).
+- 8 testes novos fechando essas lacunas (caminho feliz dos 5 `buscarPorId`, `atualizar` da
+  transação de transporte, `BalancaService.listar()`).
+- **Conscientemente não perseguidas** (por serem exatamente o que o critério de aceite pede
+  pra evitar): construtores protegidos `() {}` exigidos pelo JPA em todas as entidades, e o
+  `main()` de `DesafioBalancasApplication` — zero lógica, só boilerplate de framework.
+- Resultado final: **96.88% de cobertura de linha** (466 de 481 linhas), **147 testes**
+  passando (`mvn verify` limpo, unitário + integração contra MariaDB real).

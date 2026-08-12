@@ -78,6 +78,15 @@ class BalancaServiceTest {
     }
 
     @Test
+    void listarRetornaTodasAsBalancasDoRepository() {
+        Filial filial = new Filial("Matriz", "Sao Paulo", "SP");
+        Balanca balanca = new Balanca("BAL-01", 500.0, filial);
+        when(balancaRepository.findAll()).thenReturn(java.util.List.of(balanca));
+
+        assertThat(service.listar()).containsExactly(balanca);
+    }
+
+    @Test
     void buscarPorIdQuandoNaoExisteLancaExcecao() {
         when(balancaRepository.findById(99L)).thenReturn(Optional.empty());
 

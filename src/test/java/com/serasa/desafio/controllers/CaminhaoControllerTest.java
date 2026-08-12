@@ -90,6 +90,17 @@ class CaminhaoControllerTest {
     }
 
     @Test
+    void buscarPorIdQuandoExisteRetorna200() throws Exception {
+        Caminhao caminhao = new Caminhao("ABC1D23");
+        org.springframework.test.util.ReflectionTestUtils.setField(caminhao, "id", 1L);
+        when(caminhaoService.buscarPorId(1L)).thenReturn(caminhao);
+
+        mockMvc.perform(get("/api/caminhoes/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.placa").value("ABC1D23"));
+    }
+
+    @Test
     void atualizarComDadosValidosRetorna200() throws Exception {
         Caminhao caminhao = new Caminhao("XYZ9K88");
         when(caminhaoService.atualizar(1L, "XYZ9K88")).thenReturn(caminhao);
