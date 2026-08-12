@@ -12,7 +12,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.test.util.ReflectionTestUtils;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -68,5 +71,38 @@ class TransacaoTransporteRepositoryIT {
         transacaoRepository.save(new TransacaoTransporte(caminhao, tipoGrao, filial));
 
         assertThat(transacaoRepository.existsByCaminhaoAndDataHoraFimIsNull(caminhao)).isTrue();
+    }
+
+    @Test
+    void listaTransacoesDoCaminhaoOrdenadasPorDataHoraInicio() {
+        Caminhao caminhao = caminhaoRepository.save(new Caminhao("RAS1111"));
+        Caminhao outroCaminhao = caminhaoRepository.save(new Caminhao("RAS2222"));
+        TipoGrao tipoGrao = tipoGraoRepository.save(new TipoGrao("Soja Rastreabilidade", 180.50));
+        Filial filial = filialRepository.save(new Filial("Matriz Rastreabilidade", "Sao Paulo", "SP"));
+
+        TransacaoTransporte maisRecente = new TransacaoTransporte(caminhao, tipoGrao, filial);
+        ReflectionTestUtils.setField(maisRecente, "dataHoraInicio", Instant.parse("2026-02-01T00:00:00Z"));
+        transacaoRepository.save(maisRecente);
+
+        TransacaoTransporte maisAntiga = new TransacaoTransporte(caminhao, tipoGrao, filial);
+        ReflectionTestUtils.setField(maisAntiga, "dataHoraInicio", Instant.parse("2026-01-01T00:00:00Z"));
+        transacaoRepository.save(maisAntiga);
+
+        transacaoRepository.save(new TransacaoTransporte(outroCaminhao, tipoGrao, filial));
+
+        List<TransacaoTransporte> historico = transacaoRepository
+            .findByCaminhao_PlacaOrderByDataHoraInicioAsc("RAS1111");
+
+        assertThat(historico).hasSize(2);
+        assertThat(historico.get(0).getDataHoraInicio()).isEqualTo(Instant.parse("2026-01-01T00:00:00Z"));
+        assertThat(historico.get(1).getDataHoraInicio()).isEqualTo(Instant.parse("2026-02-01T00:00:00Z"));
+    }
+
+    @Test
+    void caminhaoSemTransacaoRetornaListaVazia() {
+        List<TransacaoTransporte> historico = transacaoRepository
+            .findByCaminhao_PlacaOrderByDataHoraInicioAsc("NAO-EXISTE");
+
+        assertThat(historico).isEmpty();
     }
 }

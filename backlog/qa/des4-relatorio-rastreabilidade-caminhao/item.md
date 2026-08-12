@@ -2,7 +2,7 @@
 id: des4-relatorio-rastreabilidade-caminhao
 title: "Relatório de rastreabilidade por caminhão"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: relatorios
 domain: DES-4
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
+| qa | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
 
 > Depende de [des1-transacao-transporte](../des1-transacao-transporte/item.md) e
 > [des3-persistir-pesagem-estabilizada](../des3-persistir-pesagem-estabilizada/item.md).
@@ -40,3 +40,24 @@ updated: "12/ago/26"
   [des3-persistir-pesagem-estabilizada](../des3-persistir-pesagem-estabilizada/item.md).
 - TDD: testar caminhão com histórico misto (transações abertas e fechadas) e caminhão sem
   histórico.
+
+## Progresso (12/ago/26)
+- `TransacaoTransporteRepository.findByCaminhao_PlacaOrderByDataHoraInicioAsc(placa)` —
+  query derivada do Spring Data, sem precisar de `@Query` manual.
+- A `Pesagem` não tem referência de volta pra `TransacaoTransporte` (o `@OneToOne` é dono do
+  lado `Pesagem`), então `RelatorioRastreabilidadeCaminhaoService.gerar(placa)` busca as
+  transações primeiro, depois todas as pesagens associadas numa única query
+  (`PesagemRepository.findByTransacaoTransporte_IdIn(ids)`) e monta um `Map<transacaoId,
+  Pesagem>` em memória — evita N+1 (uma query por transação) sem precisar de `JOIN FETCH`
+  complexo.
+- Caminhão sem histórico curto-circuita antes de consultar `PesagemRepository` (nada pra
+  buscar) — coberto por teste unitário verificando que o mock nunca é chamado.
+- `RelatorioRastreabilidadeCaminhaoController` no `GET /api/relatorios/rastreabilidade-caminhao?placa=...`.
+- 10 testes novos (3 unitário de service, 2 de controller via `MockMvc`, 3 de integração em
+  `TransacaoTransporteRepositoryIT` cobrindo ordenação/caminhão sem histórico, 1 em
+  `PesagemRepositoryIT` pro filtro por IDs de transação) — 142 no total, todos passando
+  (`mvn verify`).
+- Validado ponta a ponta via `curl`: caminhão com 1 transação fechada+pesagem e 1 transação
+  aberta sem pesagem — retornou as duas, na ordem certa, com `dataHoraFim`/`pesagem` nulos só
+  na aberta; caminhão sem nenhuma transação retornou `[]`.
+- Chamada Bruno adicionada em `relatorios/rastreabilidade-caminhao.bru`.

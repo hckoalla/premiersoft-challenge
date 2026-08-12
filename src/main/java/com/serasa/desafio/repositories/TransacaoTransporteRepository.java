@@ -16,4 +16,6 @@ public interface TransacaoTransporteRepository extends JpaRepository<TransacaoTr
     List<TransacaoTransporte> findByDataHoraFimIsNull();
 
     List<TransacaoTransporte> findByDataHoraFimIsNotNull();
+
+    List<TransacaoTransporte> findByCaminhao_PlacaOrderByDataHoraInicioAsc(String placa);
 }

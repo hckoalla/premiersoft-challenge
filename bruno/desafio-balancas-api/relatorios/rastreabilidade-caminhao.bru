@@ -1,0 +1,15 @@
+meta {
+  name: Rastreabilidade por Caminhão
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/relatorios/rastreabilidade-caminhao?placa=ABC1D23
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

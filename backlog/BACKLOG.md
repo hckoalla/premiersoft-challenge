@@ -8,9 +8,9 @@
 | Estado | Itens |
 |---|---|
 | refining | 0 |
-| ready | 7 |
+| ready | 6 |
 | in-progress | 0 |
-| qa | 4 |
+| qa | 5 |
 | done | 5 |
 | cancelled | 2 |
 | blocked | 0 |
@@ -34,7 +34,7 @@
 ### [DES-4](_epicas/DES-4.md) · Relatórios/Estatísticas
 - [done] des4-relatorio-custo-margem-por-tipo-grao — P1
 - [qa] des4-relatorio-volume-por-filial-balanca-periodo — P1 (aguardando smoke test manual do usuário)
-- [ready] des4-relatorio-rastreabilidade-caminhao — P1
+- [qa] des4-relatorio-rastreabilidade-caminhao — P1 (aguardando smoke test manual do usuário)
 
 ### [DES-5](_epicas/DES-5.md) · Extras (Diferenciais)
 - [ready] des5-autenticacao-balancas — P2 (código)
