@@ -34,4 +34,9 @@ public class CadastroExceptionHandler {
     public ResponseEntity<Map<String, String>> tratarFilialEmUso(FilialEmUsoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
     }
+
+    @ExceptionHandler(CaminhaoNaoEncontradoException.class)
+    public ResponseEntity<Map<String, String>> tratarCaminhaoNaoEncontrado(CaminhaoNaoEncontradoException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", ex.getMessage()));
+    }
 }

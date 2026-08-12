@@ -1,0 +1,15 @@
+meta {
+  name: Remover Caminhão
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/caminhoes/{{caminhaoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

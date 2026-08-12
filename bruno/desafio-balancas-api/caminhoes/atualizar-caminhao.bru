@@ -1,0 +1,21 @@
+meta {
+  name: Atualizar Caminhão
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/caminhoes/{{caminhaoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "placa": "XYZ9K88"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
