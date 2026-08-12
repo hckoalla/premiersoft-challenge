@@ -10,4 +10,6 @@ public interface BalancaRepository extends JpaRepository<Balanca, Long> {
     Optional<Balanca> findByCodigo(String codigo);
 
     boolean existsByCodigo(String codigo);
+
+    Optional<Balanca> findByToken(String token);
 }

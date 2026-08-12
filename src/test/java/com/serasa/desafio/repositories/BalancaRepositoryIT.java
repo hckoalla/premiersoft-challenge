@@ -54,4 +54,22 @@ class BalancaRepositoryIT {
         assertThatThrownBy(() -> balancaRepository.saveAndFlush(semFilial))
             .isInstanceOf(DataIntegrityViolationException.class);
     }
+
+    @Test
+    void buscaPorToken() {
+        Filial filial = filialRepository.save(new Filial("Matriz", "Sao Paulo", "SP"));
+        Balanca balanca = balancaRepository.save(new Balanca("BAL-TOKEN", 500.0, filial));
+
+        Optional<Balanca> encontrada = balancaRepository.findByToken(balanca.getToken());
+
+        assertThat(encontrada).isPresent();
+        assertThat(encontrada.get().getCodigo()).isEqualTo("BAL-TOKEN");
+    }
+
+    @Test
+    void naoEncontraPorTokenInexistente() {
+        Optional<Balanca> encontrada = balancaRepository.findByToken("token-que-nao-existe");
+
+        assertThat(encontrada).isEmpty();
+    }
 }

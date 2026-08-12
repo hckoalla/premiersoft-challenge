@@ -1,0 +1,27 @@
+meta {
+  name: Leitura com token de outra balança (espera 403)
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/api/balancas/leituras
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{balancaToken}}
+}
+
+body:json {
+  {
+    "id": "BAL-OUTRA-BALANCA-QUE-NAO-E-A-DONA-DO-TOKEN",
+    "plate": "ABC1D23",
+    "weight": 32000.5
+  }
+}
+
+assert {
+  res.status: eq 403
+}
