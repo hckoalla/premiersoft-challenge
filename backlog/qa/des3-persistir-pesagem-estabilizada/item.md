@@ -2,7 +2,7 @@
 id: des3-persistir-pesagem-estabilizada
 title: "Persistir a pesagem quando o peso estabilizar"
 type: story
-status: ready
+status: qa
 owner: ""
 sistema: dominio
 domain: DES-3
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| ready | P0 | [DES-3](../../_epicas/DES-3.md) · Persistência com Estabilização | dominio |
+| qa | P0 | [DES-3](../../_epicas/DES-3.md) · Persistência com Estabilização | dominio |
 
 > Depende de todas as histórias de [DES-1](../../_epicas/DES-1.md) (Caminhão, Filial,
 > Balança, Tipo de Grão, Transação de Transporte).
@@ -78,3 +78,30 @@ Decisões já tomadas no refinamento (12/ago/26):
   comportamento via captura de log (`ListAppender`) — quando essa história trocar o log pela
   chamada ao colaborador, esses testes devem ser reescritos pra verificar a interação com o
   colaborador (`verify(...)`), não mais o texto do log.
+
+## Progresso
+Concluído em 12/ago/26:
+- `PesagemEstabilizadaListener` (porta em `com.serasa.desafio.core`) — `EstabilizacaoService`
+  agora recebe via construtor, sem conhecer JPA. `EstabilizacaoServiceTest` reescrito pra
+  verificar interação com um mock do listener em vez de capturar log — dívida de teste
+  paga.
+- Novo pacote `com.serasa.desafio.pesagem`: entidade `Pesagem`, `PesagemRepository`,
+  `PersistenciaPesagemService` (implementa `PesagemEstabilizadaListener`, `@Transactional`),
+  migração `V6__create_pesagem.sql`.
+- Balança resolvida por `codigo`, transação de transporte resolvida por
+  `findByCaminhao_PlacaAndDataHoraFimIsNull`. Quando qualquer uma não existe, loga aviso e
+  não persiste (não lança exceção — é fire-and-forget, não pode quebrar o fluxo de recepção).
+- `pesoLiquido` e `custoDaCarga` calculados e fotografados no momento da pesagem, com `tara`
+  e `precoCompraPorTonelada` lidos dos cadastros nesse instante (não recalculados depois).
+- Transação de transporte fechada (`fechar()` + save) no mesmo método, mesma transação
+  `@Transactional` do save da pesagem — atômico.
+- 6 testes unitários novos (`PersistenciaPesagemServiceTest`, Mockito) + 2 testes de
+  integração (`PersistenciaPesagemServiceIT`, `@DataJpaTest` + `@Import`, contra MariaDB
+  real) — **109 testes no total** no projeto.
+- Validado ponta a ponta de verdade: cadastros via REST → transação aberta → leituras do
+  ESP32 simuladas via `curl` até estabilizar → conferido direto no banco que a pesagem foi
+  gravada com os valores certos (peso líquido e custo batendo com a fórmula) e a transação
+  fechou sozinha. Dados de teste limpos ao final.
+- **Isso fecha o núcleo do desafio** — os 3 primeiros tópicos do PDF (Cadastros, Recepção,
+  Persistência com Estabilização) estão implementados e testados. Próximo: DES-4
+  (Relatórios), agora com dado real pra reportar.

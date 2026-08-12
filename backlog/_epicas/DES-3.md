@@ -39,13 +39,12 @@ testes retroativos em
 e [SessaoBalancaTest](../../src/test/java/com/serasa/desafio/core/SessaoBalancaTest.java)
 (12/ago/26 — mesma exceção retroativa de DES-2).
 
-**Faltando (itens formais ainda não refinados):**
-- Persistência de verdade — hoje o evento de estabilização só é logado
-  (`aoEstabilizar`), não grava no banco.
-- Resolução de tara (via `Balanca.codigo`, ver DES-1) e tipo de grão (via a
-  `TransacaoTransporte` em aberto pra aquela placa, ver DES-1) — ambos dependem de DES-1.
-- Fechamento automático da `TransacaoTransporte` em aberto no momento da estabilização (regra
-  definida em [des1-transacao-transporte](../ready/des1-transacao-transporte/item.md)).
+**Épica completa (12/ago/26):** persistência real implementada em
+[des3-persistir-pesagem-estabilizada](../qa/des3-persistir-pesagem-estabilizada/item.md) —
+resolução de balança/transação de transporte, cálculo de peso líquido e custo da carga,
+fechamento automático da transação. Validado ponta a ponta contra MariaDB real. Os 3
+primeiros tópicos do PDF (Cadastros, Recepção, Persistência com Estabilização) estão
+completos.
 
 **Correção de leitura do PDF (refinamento de 12/ago/26):** "Custo da carga" é simplesmente
 `pesoLiquido (ton) × precoCompraPorTonelada` do tipo de grão. Margem de lucro / preço de

@@ -2,7 +2,7 @@
 id: des1-transacao-transporte
 title: "Transação de Transporte"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: persistencia
 domain: DES-1
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
+| done | P0 | [DES-1](../../_epicas/DES-1.md) · Cadastros | persistencia |
 
 > Como sistema, preciso registrar o ciclo de vida de uma transação de transporte (início na
 > saída da filial, fim na pesagem), para que DES-3 saiba qual tipo de grão está sendo pesado

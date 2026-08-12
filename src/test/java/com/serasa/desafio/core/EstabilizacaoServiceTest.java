@@ -1,12 +1,11 @@
 package com.serasa.desafio.core;
 
-import ch.qos.logback.classic.Logger;
-import ch.qos.logback.classic.spi.ILoggingEvent;
-import ch.qos.logback.core.read.ListAppender;
-import org.junit.jupiter.api.AfterEach;
+import com.serasa.desafio.core.dto.PesagemEstabilizadaDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.slf4j.LoggerFactory;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -14,25 +13,22 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 class EstabilizacaoServiceTest {
 
+    @Mock
+    private PesagemEstabilizadaListener listener;
+
     private EstabilizacaoService service;
-    private Logger logger;
-    private ListAppender<ILoggingEvent> logAppender;
 
     @BeforeEach
     void setUp() {
-        service = new EstabilizacaoService();
-        logger = (Logger) LoggerFactory.getLogger(EstabilizacaoService.class);
-        logAppender = new ListAppender<>();
-        logAppender.start();
-        logger.addAppender(logAppender);
-    }
-
-    @AfterEach
-    void tearDown() {
-        logger.detachAppender(logAppender);
+        MockitoAnnotations.openMocks(this);
+        service = new EstabilizacaoService(listener);
     }
 
     @Test
@@ -42,17 +38,17 @@ class EstabilizacaoServiceTest {
             service.processarLeitura("BAL-01", "ABC1D23", peso);
         }
 
-        assertThat(logAppender.list).isEmpty();
+        verify(listener, never()).aoEstabilizar(any());
     }
 
     @Test
     void estabilizaUmaUnicaVezQuandoOscilacaoFicaDentroDoLimite() {
         estabilizarBalanca("BAL-01", "ABC1D23", 32000);
 
-        assertThat(logAppender.list).hasSize(1);
-        assertThat(logAppender.list.get(0).getFormattedMessage())
-            .contains("BAL-01")
-            .contains("ABC1D23");
+        ArgumentCaptor<PesagemEstabilizadaDto> captor = ArgumentCaptor.forClass(PesagemEstabilizadaDto.class);
+        verify(listener, times(1)).aoEstabilizar(captor.capture());
+        assertThat(captor.getValue().idBalanca()).isEqualTo("BAL-01");
+        assertThat(captor.getValue().placa()).isEqualTo("ABC1D23");
     }
 
     @Test
@@ -63,7 +59,7 @@ class EstabilizacaoServiceTest {
             service.processarLeitura("BAL-01", "ABC1D23", 32000 + i);
         }
 
-        assertThat(logAppender.list).hasSize(1);
+        verify(listener, times(1)).aoEstabilizar(any());
     }
 
     @Test
@@ -73,8 +69,7 @@ class EstabilizacaoServiceTest {
 
         estabilizarBalanca("BAL-01", "XYZ9K88", 41000);
 
-        assertThat(logAppender.list).hasSize(2);
-        assertThat(logAppender.list.get(1).getFormattedMessage()).contains("XYZ9K88");
+        verify(listener, times(2)).aoEstabilizar(any());
     }
 
     @Test
@@ -83,7 +78,7 @@ class EstabilizacaoServiceTest {
             service.processarLeitura("BAL-01", "ABC1D23", 10);
         }
 
-        assertThat(logAppender.list).isEmpty();
+        verify(listener, never()).aoEstabilizar(any());
     }
 
     @Test
@@ -108,7 +103,7 @@ class EstabilizacaoServiceTest {
         assertThat(latch.await(5, TimeUnit.SECONDS)).isTrue();
         executor.shutdown();
 
-        assertThat(logAppender.list).hasSize(numBalancas);
+        verify(listener, times(numBalancas)).aoEstabilizar(any());
     }
 
     private void estabilizarBalanca(String idBalanca, String placa, double pesoBase) {
