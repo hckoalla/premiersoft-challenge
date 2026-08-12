@@ -49,10 +49,74 @@ Este documento atende ao item 6 (Obrigatório) do desafio: *"Utilização de IA 
 
 **Entregue:** recomendação por MariaDB (concorrência real de escrita simultânea entre balanças, tipos numéricos precisos para peso/custo, mais representativo de produção). Criado [docker-compose.yml](../docker-compose.yml) (MariaDB 11.4 com healthcheck e volume), dependências `spring-boot-starter-data-jpa` e `mariadb-java-client` no `pom.xml`, e [application.yml](../src/main/resources/application.yml) com o datasource. Validado subindo o container e a aplicação — `HikariPool` conectou e o `EntityManagerFactory` inicializou sem erro; removido um `database-platform` redundante que o Hibernate 6 já detecta sozinho.
 
+## 8. Backlog em `folder-as-state` + método socrático
+
+> "seguindo o conceito do backlog presente no C:\_GIT\balatro-exe-editor, a ideia é que agora iremos usar o metodo socratico para que possamos preencher todas as tarefas em epicos, então cada item dos 5 topicos presentes no pdf deveram ser uma tarefa. TOdo o desenvolvimento deverá ser feito com TDD. minha parte vai ser revisar o codigo, testa-lo e ajusta-lo. Entendo que com o que temos o item 2 esta pronto e o 3 esta parcialmente feito."
+
+**Entregue:** leitura da convenção `backlog/` do projeto de referência (`folder-as-state`,
+épicas, `item.md`, TDD obrigatório até `qa`, só o usuário move pra `done`). Criado
+[backlog/README.md](../backlog/README.md) (convenção adaptada) e as 5 épicas
+[DES-1](../backlog/_epicas/DES-1.md) a **DES-5** (uma por tópico do PDF). Verificação
+importante: nem o tópico 2 nem o 3 tinham teste automatizado nenhum até então (só validação
+manual via `curl`/logs) — corrigido o entendimento do usuário sobre "pronto"/"parcial" antes
+de aceitar como fato.
+
+## 9. Testes retroativos (exceção combinada, código reaproveitado sem alterar)
+
+> "Escreva testes retroativos, apenas para esse caso, pode reutilizar a logica que ja temos hoje de estaiblização e o endpoint de receber."
+
+**Entregue:** 15 testes (JUnit 5 + MockMvc + Logback `ListAppender`) cobrindo
+`SessaoBalanca`, `EstabilizacaoService` (incluindo concorrência entre balanças) e
+`PesagemController`, sem alterar nenhum comportamento de produção. No caminho, descoberto e
+documentado um gotcha de ambiente: `mvn test` falhava por o Maven rodar na JDK 25
+(incompatível com o Mockito), enquanto o `java`/`javac` soltos resolviam pra JDK 17 —
+registrado em `backlog/README.md`.
+
+## 10. Convenção de commit/PR/merge (1 história = 1 PR)
+
+> "Faça um commit (pr + merge) do que foi feito ate agora, apos o refinamento, também faça outro commit (pr + merge) e adotaremos o padrão que cada historia teremos um pr separado, anote isso no claude.md"
+
+**Entregue:** [CLAUDE.md](../CLAUDE.md) documentando o workflow (TDD, backlog
+`folder-as-state`, 1 história = 1 branch = 1 PR, gotchas de ambiente). Primeiro lote de
+trabalho (infra MariaDB, backlog inicial, testes retroativos) commitado em branch própria e
+mergeado via PR#2. Bloqueio encontrado: `gh` CLI não autenticado neste ambiente (`git push`
+funciona via credencial própria, mas `gh pr create`/`gh pr merge` exigem `gh auth login`) —
+usuário criou/mergeou o PR manualmente pelo link gerado no `git push`.
+
+## 11. Refinamento socrático do backlog (DES-1 a DES-5)
+
+> "pode seguir com o refinmaneto" / "CRUD completo" / "concordo" (várias respostas ao longo da sessão de perguntas guiadas)
+
+**Entregue:** as 5 épicas fatiadas em 14 histórias, via perguntas guiadas (não geradas de
+uma vez) — decisões técnicas relevantes tomadas junto com o usuário:
+- **DES-1** (5 histórias, CRUD completo): quantidade disponível de grão vira consulta
+  agregada sobre pesagens (não contador armazenado, pra evitar `UPDATE` concorrente no mesmo
+  registro); Balança tem `id` técnico + `codigo` de negócio (o que o ESP32 manda) + pertence
+  a uma Filial; Transação de Transporte fecha automaticamente quando a pesagem estabiliza.
+- **DES-2**: formalizado retroativamente direto em `qa/` (código + testes já existentes).
+- **DES-3**: tara e custo da carga são fotografados no momento da pesagem (não recalculados
+  se o cadastro mudar depois); referências a Balança/Transação de Transporte são FK, não
+  valor duplicado. Corrigida uma leitura errada do PDF: "Custo da carga" é só peso líquido ×
+  preço de compra — margem/preço de venda não fazem parte de DES-3, ficam em DES-4.
+- **DES-4**: 3 relatórios escolhidos pelo usuário (custo/margem por grão, volume por
+  filial/balança/período, rastreabilidade por caminhão). Fórmula da margem fixada:
+  interpolação linear entre 5% (grão mais abundante) e 20% (mais escasso), relativa aos
+  tipos de grão cadastrados no momento — com fallback de 12,5% se não houver variação pra
+  comparar.
+- **DES-5**: só autenticação das balanças (via header HTTP, token por balança) vira código
+  nesta rodada; arquitetura, sugestão de expansão e retentativa/idempotência ficam como
+  documentação.
+
+Segundo commit/PR (o do refinamento em si) criado em branch própria, aguardando merge manual
+pelo mesmo motivo do item 10 (`gh` CLI não autenticado).
+
 ---
 
 ## Estado atual do projeto
 
-- Endpoint de ingestão + lógica de estabilização: implementados e testados, sem persistência ainda.
-- Banco (MariaDB via Docker) provisionado e conectado à aplicação, sem entidades/schema ainda.
-- Próximo passo combinado antes deste resumo: modelagem das entidades JPA do ponto 1 do desafio (Caminhão, Tipo de Grão, Filial, Balança, Transação de Transporte) — pausado a pedido do usuário para reorganizar o trabalho via SDD/TDD.
+- Endpoint de ingestão + lógica de estabilização: implementados e testados (15 testes
+  automatizados), sem persistência real no banco ainda.
+- Banco (MariaDB via Docker) provisionado e conectado à aplicação, sem entidades/schema
+  ainda.
+- Backlog com 14 histórias refinadas (`backlog/ready/` e uma em `backlog/qa/`), prontas pra
+  virar branch+PR individual de implementação em TDD — próximo passo natural.

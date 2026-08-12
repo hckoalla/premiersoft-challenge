@@ -13,13 +13,14 @@ Corresponde ao tópico 5 do desafio — diferenciais, não bloqueiam a entrega d
 - Retentativa e idempotência nas requisições da balança.
 - Sugestão de como expandir e melhorar o processo.
 
-Critérios de sucesso: a definir durante o refinamento socrático desta épica — cada
-diferencial é aditivo e independente, pode ser priorizado (ou cortado) sem afetar as
-épicas DES-1 a DES-4.
+Refinado com o usuário (12/ago/26): apenas **autenticação das balanças** vira código; os
+outros 3 ficam como documentação/sugestão nesta rodada:
+
+1. **Autenticação das balanças** (código) — [des5-autenticacao-balancas](../ready/des5-autenticacao-balancas/item.md)
+2. **Desenho da arquitetura** (documentação) — [des5-desenho-arquitetura](../ready/des5-desenho-arquitetura/item.md)
+3. **Sugestão de expansão** (documentação) — [des5-sugestao-expansao](../ready/des5-sugestao-expansao/item.md)
+4. **Retentativa/idempotência** (documentação, não implementado) — [des5-retentativa-idempotencia](../ready/des5-retentativa-idempotencia/item.md)
 
 ## Estado atual (12/ago/26)
 
-Não iniciado como itens formais de backlog. Já existe uma nota de arquitetura sobre
-escalabilidade horizontal (in-memory vs. Redis pra estado de estabilização por balança,
-discutida ao longo do desenvolvimento de DES-3) que deve virar a base do item de
-"Sugestões/Desenho da arquitetura" aqui.
+4 histórias refinadas, em `ready/`.
