@@ -1,0 +1,15 @@
+meta {
+  name: Volume por Filial/Balança/Período
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/relatorios/volume
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

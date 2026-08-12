@@ -2,7 +2,7 @@
 id: des4-relatorio-custo-margem-por-tipo-grao
 title: "Relatório de custo e margem por tipo de grão"
 type: story
-status: qa
+status: done
 owner: ""
 sistema: relatorios
 domain: DES-4
@@ -16,7 +16,7 @@ updated: "12/ago/26"
 
 | Estado | Prioridade | Épica | Sistema |
 |---|---|---|---|
-| qa | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
+| done | P1 | [DES-4](../../_epicas/DES-4.md) · Relatórios/Estatísticas | relatorios |
 
 > Depende de [des1-cadastro-tipo-grao](../des1-cadastro-tipo-grao/item.md) e
 > [des3-persistir-pesagem-estabilizada](../des3-persistir-pesagem-estabilizada/item.md).
