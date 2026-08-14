@@ -1,6 +1,6 @@
 package com.serasa.desafio.controllers;
 
-import com.serasa.desafio.services.RelatorioVolumeDto;
+import com.serasa.desafio.services.dto.RelatorioVolumeDto;
 import com.serasa.desafio.services.RelatorioVolumeService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;

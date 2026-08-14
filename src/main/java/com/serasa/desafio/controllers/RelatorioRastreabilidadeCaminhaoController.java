@@ -1,6 +1,6 @@
 package com.serasa.desafio.controllers;
 
-import com.serasa.desafio.services.RelatorioRastreabilidadeCaminhaoDto;
+import com.serasa.desafio.services.dto.RelatorioRastreabilidadeCaminhaoDto;
 import com.serasa.desafio.services.RelatorioRastreabilidadeCaminhaoService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

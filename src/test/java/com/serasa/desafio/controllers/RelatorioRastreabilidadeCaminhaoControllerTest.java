@@ -1,7 +1,7 @@
 package com.serasa.desafio.controllers;
 
-import com.serasa.desafio.services.PesagemRastreabilidadeDto;
-import com.serasa.desafio.services.RelatorioRastreabilidadeCaminhaoDto;
+import com.serasa.desafio.services.dto.PesagemRastreabilidadeDto;
+import com.serasa.desafio.services.dto.RelatorioRastreabilidadeCaminhaoDto;
 import com.serasa.desafio.services.RelatorioRastreabilidadeCaminhaoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

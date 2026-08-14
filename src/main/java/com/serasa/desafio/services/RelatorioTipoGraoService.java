@@ -4,6 +4,7 @@ import com.serasa.desafio.entities.TipoGrao;
 import com.serasa.desafio.repositories.AgregadoPesagemPorTipoGrao;
 import com.serasa.desafio.repositories.PesagemRepository;
 import com.serasa.desafio.repositories.TipoGraoRepository;
+import com.serasa.desafio.services.dto.RelatorioTipoGraoDto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

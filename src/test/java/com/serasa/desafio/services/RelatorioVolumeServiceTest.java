@@ -2,6 +2,7 @@ package com.serasa.desafio.services;
 
 import com.serasa.desafio.repositories.AgregadoVolumePorFilialBalanca;
 import com.serasa.desafio.repositories.PesagemRepository;
+import com.serasa.desafio.services.dto.RelatorioVolumeDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
