@@ -1,6 +1,6 @@
 package com.serasa.desafio.controllers;
 
-import com.serasa.desafio.services.RelatorioTipoGraoDto;
+import com.serasa.desafio.services.dto.RelatorioTipoGraoDto;
 import com.serasa.desafio.services.RelatorioTipoGraoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

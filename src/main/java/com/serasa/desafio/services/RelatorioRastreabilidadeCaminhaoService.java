@@ -4,6 +4,8 @@ import com.serasa.desafio.entities.Pesagem;
 import com.serasa.desafio.entities.TransacaoTransporte;
 import com.serasa.desafio.repositories.PesagemRepository;
 import com.serasa.desafio.repositories.TransacaoTransporteRepository;
+import com.serasa.desafio.services.dto.PesagemRastreabilidadeDto;
+import com.serasa.desafio.services.dto.RelatorioRastreabilidadeCaminhaoDto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

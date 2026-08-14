@@ -1,4 +1,4 @@
-package com.serasa.desafio.services;
+package com.serasa.desafio.services.dto;
 
 public record RelatorioVolumeDto(
     String filialNome,

@@ -25,10 +25,12 @@ peso parar de oscilar.
 
 O backend:
 1. Recebe cada leitura (fire-and-forget, sempre `202 Accepted`).
-2. Detecta quando o peso **estabilizou** (não é uma leitura isolada — é uma decisão baseada
-   no histórico recente daquela balança).
+2. Detecta **presença** (peso acima de um mínimo — abaixo disso a plataforma está vazia, não
+   há caminhão) e, só então, quando o peso **estabilizou** (não é uma leitura isolada — é uma
+   decisão baseada no histórico recente daquela balança).
 3. Só aí persiste a pesagem — vinculando à transação de transporte aberta do caminhão,
-   descontando a tara da balança, calculando o custo da carga, e fechando a transação.
+   descontando a tara da balança, calculando o custo da carga, e fechando a transação. Quando
+   o caminhão sai da plataforma, a balança fica livre pra pesar o próximo.
 4. Expõe relatórios administrativos sobre esse histórico (custo/margem por grão, volume por
    filial/balança/período, rastreabilidade por caminhão).
 
@@ -58,7 +60,9 @@ O núcleo do desafio. Cada balança tem uma máquina de estados própria (`OCIOS
 ESTÁVEL`) com uma **janela deslizante** das últimas 20 leituras — a cada leitura nova, a mais
 antiga sai da janela. Quando a janela está cheia e o desvio-padrão das últimas 20 leituras
 fica abaixo de 2kg, o peso é considerado estável e a pesagem é persistida **uma única vez**
-por presença do caminhão na balança. Detalhe da fórmula e do porquê em [Arquitetura](#arquitetura).
+por presença do caminhão na balança — leituras abaixo de um peso mínimo (50kg) não contam como
+presença e, se chegam depois de já ter estabilizado, liberam a balança pro próximo caminhão.
+Detalhe da fórmula e do porquê em [Arquitetura](#arquitetura).
 
 ### 4 — Relatórios/estatísticas
 
@@ -130,7 +134,7 @@ sequenceDiagram
     participant Persist as PersistenciaPesagemService
     participant DB as MariaDB
 
-    loop a cada 100ms enquanto há peso na plataforma
+    loop a cada 100ms enquanto peso >= 50kg (presença) na plataforma
         ESP32->>Ctrl: POST /leituras {id, plate, weight}<br/>Authorization: Bearer token
         Ctrl->>Auth: autenticar(token, id)
         Auth-->>Ctrl: OK (ou 401/403, interrompe aqui)
@@ -141,6 +145,7 @@ sequenceDiagram
     Note over Estab: janela cheia + estável
     Estab->>Persist: aoEstabilizar(evento)<br/>via port PesagemEstabilizadaListener
     Persist->>DB: salva Pesagem, fecha TransacaoTransporte
+    Note over Estab: peso cai abaixo de 50kg (caminhão sai)<br/>sessão reinicia (OCIOSA), balança livre pro próximo
 ```
 
 ### Camadas
@@ -168,6 +173,28 @@ de estados nem precisaria saber.
 Balança ou transação não encontrada durante a persistência **não lança exceção** — só loga um
 aviso e ignora a leitura. É proposital: o protocolo é fire-and-forget, então quebrar a
 recepção por causa de um cadastro faltando derrubaria o fluxo de ingestão inteiro.
+
+### Detecção de presença e reinício da sessão
+
+A máquina de estados de `EstabilizacaoService` não reage só ao desvio-padrão — antes disso,
+cada leitura passa por um filtro de **presença mínima** (`peso >= 50kg`). Abaixo desse limite,
+a plataforma é considerada vazia:
+
+- Se a sessão da balança ainda não estava `ESTÁVEL`, a leitura é só ignorada (ruído de
+  plataforma vazia entre um caminhão e outro).
+- Se a sessão **já estava `ESTÁVEL`** (pesagem anterior já persistida) e o peso cai abaixo do
+  mínimo, a sessão é **reiniciada** (`OCIOSA`, janela limpa) — é o sinal de que o caminhão
+  saiu da balança, liberando-a pro próximo. Sem esse reinício, a balança ficaria travada em
+  `ESTÁVEL` para sempre depois da primeira pesagem.
+- Enquanto a sessão está `ESTÁVEL` e o peso continua acima do mínimo (caminhão parado na
+  balança depois de já ter pesado), novas leituras são ignoradas sem reiniciar nada — é o que
+  garante a persistência **uma única vez** por presença, mesmo que o ESP32 continue mandando
+  leituras a cada 100ms.
+
+Cada balança tem sua própria `SessaoBalanca` num `Map` (`ConcurrentHashMap`), com o acesso a
+cada sessão individual sincronizado (`synchronized (sessao)`) — balanças diferentes processam
+leituras concorrentemente sem se bloquear uma à outra; só leituras da **mesma** balança
+serializam entre si.
 
 ### Autenticação das balanças
 

@@ -1,6 +1,7 @@
 package com.serasa.desafio.services;
 
 import com.serasa.desafio.repositories.PesagemRepository;
+import com.serasa.desafio.services.dto.RelatorioVolumeDto;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;

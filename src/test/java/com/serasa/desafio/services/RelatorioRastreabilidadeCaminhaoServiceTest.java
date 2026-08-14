@@ -7,6 +7,7 @@ import com.serasa.desafio.entities.TipoGrao;
 import com.serasa.desafio.entities.TransacaoTransporte;
 import com.serasa.desafio.repositories.PesagemRepository;
 import com.serasa.desafio.repositories.TransacaoTransporteRepository;
+import com.serasa.desafio.services.dto.RelatorioRastreabilidadeCaminhaoDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
