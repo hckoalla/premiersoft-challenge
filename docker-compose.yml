@@ -18,5 +18,21 @@ services:
       timeout: 5s
       retries: 10
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: desafio-balancas-app
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/desafio_balancas
+      SPRING_DATASOURCE_USERNAME: desafio
+      SPRING_DATASOURCE_PASSWORD: desafio
+    ports:
+      - "8080:8080"
+
 volumes:
   mariadb_data:

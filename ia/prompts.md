@@ -110,13 +110,37 @@ uma vez) — decisões técnicas relevantes tomadas junto com o usuário:
 Segundo commit/PR (o do refinamento em si) criado em branch própria, aguardando merge manual
 pelo mesmo motivo do item 10 (`gh` CLI não autenticado).
 
+## 12. Docker Compose com dois modos + explicação mais clara da estabilização
+
+> "Claude, temos 2 coisas para corrigir no projeto: da pra ver 2 versões do docker? a padrão
+> sobe o banco E a aplicação e a outra, somente o banco, como esta hoje. como fazer isso? /
+> preciso atualizar o readme com 2 coisas: o que for decidido sobre o docker e uma explicação
+> mais clara sobre a estabilização, hoje o readme da a entender sobre os 2 segundos mas não
+> cita muito bem o desvio padrão, ou seja, aquela mecanica de estabilização do peso."
+
+**Entregue:** em vez de dois arquivos `docker-compose` separados, um único
+[docker-compose.yml](../docker-compose.yml) com dois serviços (`mariadb`, `app`) — `docker
+compose up -d` (sem nomear serviço) sobe os dois por padrão; `docker compose up -d mariadb`
+sobe só o banco, mesmo comportamento de antes. [Dockerfile](../Dockerfile) multi-stage
+(build com Maven, runtime com JRE 17) pra containerizar a aplicação sem exigir JDK/Maven
+instalados localmente. Validado de ponta a ponta: build da imagem, os dois modos subindo
+(`docker compose up -d` e `docker compose up -d mariadb`), e `mvn verify` completo contra o
+modo 2 (fluxo de desenvolvimento) — nada quebrou.
+
+README: nova seção "Mecânica de estabilização: janela deslizante + desvio-padrão" em
+Arquitetura, corrigindo uma leitura possível do texto anterior — os "2 segundos" (20 leituras
+× 100ms) são a decorrência de encher a janela, não um temporizador; quem decide a
+estabilização é o desvio-padrão das últimas 20 leituras caindo abaixo de 2kg, recalculado a
+cada leitura nova (não um `setTimeout`). Adicionado exemplo numérico concreto (leituras
+oscilando convergindo pra uma média estável).
+
 ---
 
 ## Estado atual do projeto
 
-- Endpoint de ingestão + lógica de estabilização: implementados e testados (15 testes
-  automatizados), sem persistência real no banco ainda.
-- Banco (MariaDB via Docker) provisionado e conectado à aplicação, sem entidades/schema
-  ainda.
-- Backlog com 14 histórias refinadas (`backlog/ready/` e uma em `backlog/qa/`), prontas pra
-  virar branch+PR individual de implementação em TDD — próximo passo natural.
+Desafio completo — as 17 histórias das 5 épicas (cadastros, recepção, estabilização,
+relatórios, diferenciais) em `backlog/done/`, aprovadas pelo usuário. Visão geral do que foi
+entregue, arquitetura e sugestões de expansão em [README.md](../README.md). ~157 testes
+automatizados (unitário + integração contra MariaDB real), ~97% de cobertura de linha
+(JaCoCo). Aplicação roda tanto totalmente em Docker quanto com banco em container + app local
+via Maven (ver seção "Como rodar" do README).

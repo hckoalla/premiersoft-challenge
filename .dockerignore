@@ -1,0 +1,8 @@
+target/
+.git/
+.idea/
+*.iml
+bruno/
+backlog/
+ia/
+docs/
