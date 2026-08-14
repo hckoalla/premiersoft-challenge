@@ -92,22 +92,38 @@ relevante de trabalho.
 
 ## Como rodar
 
+Dois modos, dependendo do que você quer.
+
+### Modo 1 — tudo em container (só precisa de Docker)
+
+```bash
+docker compose up -d --build   # sobe MariaDB + aplicação, localhost:8080
+```
+
+`docker compose up -d` (sem nomear serviço) sobe **todos** os serviços do `docker-compose.yml`
+— hoje isso é `mariadb` + `app`. Não precisa de JDK/Maven instalados: o `Dockerfile` é
+multi-stage, compila com Maven dentro do container e roda com JRE 17. As migrações Flyway são
+aplicadas automaticamente na subida da aplicação.
+
+### Modo 2 — banco em container, aplicação local via Maven (recomendado pra desenvolver)
+
 Pré-requisitos:
 - **JDK 17** instalado, com `JAVA_HOME` do sistema apontando pra ela — por questões de
   ambiente, o projeto segue apenas com Java 17 (detalhe em
   [backlog/README.md](backlog/README.md#gotchas-conhecidos)).
 - **Maven** instalado (`mvn` no PATH).
-- **Docker** + **Docker Compose**.
-
-Passos:
 
 ```bash
-docker compose up -d          # sobe o MariaDB
-mvn verify                    # compila, roda testes (unitário + integração)
-mvn spring-boot:run           # sobe a aplicação em localhost:8080
+docker compose up -d mariadb   # sobe só o banco (nomeando o serviço, ignora o resto)
+mvn verify                     # compila, roda testes (unitário + integração)
+mvn spring-boot:run            # sobe a aplicação em localhost:8080
 ```
 
-O `mvn verify` já aplica as migrações Flyway automaticamente.
+Esse é o modo usado no dia a dia do desenvolvimento (TDD, os testes de integração `*IT.java`
+rodam contra esse MariaDB real, ciclo de rebuild rápido sem reconstruir imagem). Os dois modos
+não devem rodar ao mesmo tempo — ambos ocupam a porta 8080.
+
+Em qualquer um dos dois modos as migrações Flyway são aplicadas automaticamente.
 
 Chamadas de exemplo prontas em [bruno/desafio-balancas-api/](bruno/desafio-balancas-api/)
 (collection do [Bruno](https://www.usebruno.com/), opcional — dá pra usar `curl`/Postman
@@ -173,6 +189,37 @@ de estados nem precisaria saber.
 Balança ou transação não encontrada durante a persistência **não lança exceção** — só loga um
 aviso e ignora a leitura. É proposital: o protocolo é fire-and-forget, então quebrar a
 recepção por causa de um cadastro faltando derrubaria o fluxo de ingestão inteiro.
+
+### Mecânica de estabilização: janela deslizante + desvio-padrão
+
+O "2 segundos" que aparece pelo projeto (20 leituras × 100ms) é a **decorrência** da janela
+mínima, não um temporizador — fácil de ler errado. Não existe um `setTimeout` esperando 2s
+pra decidir nada; a lógica é inteiramente sobre o quanto as últimas leituras **variam** entre
+si:
+
+1. Cada leitura entra numa janela deslizante (`Deque` de tamanho fixo, 20 posições). Com a
+   janela já cheia, a leitura mais antiga sai pra dar lugar à nova — por isso "deslizante",
+   não um contador que zera ao chegar em 20.
+2. A cada leitura, com a janela cheia, calcula-se o **desvio-padrão** das 20 leituras atuais.
+   Desvio-padrão mede o quanto os valores se espalham em torno da própria média: leituras
+   ainda oscilando (peso se acomodando na balança) geram desvio alto; leituras praticamente
+   iguais entre si (peso já parado) geram desvio baixo — é a métrica de "ruído" da janela.
+3. Quando esse desvio-padrão cai abaixo de **2kg**, a **média** das 20 leituras da janela é
+   considerada o peso estabilizado — é esse valor que vira `pesoBrutoEstabilizado` na
+   `Pesagem` persistida.
+
+Exemplo concreto: um caminhão de ~32000kg sobe na balança. As primeiras leituras oscilam
+bastante — `31850, 32200, 31900, 32150, ...` — desvio-padrão alto, nada acontece, a sessão só
+fica `RASTREANDO`. Conforme o peso se acomoda na plataforma, as leituras convergem —
+`32001, 31999, 32000, 32002, ...` — o desvio-padrão cai, e assim que fica abaixo de 2kg (com
+a janela já cheia), a pesagem estabiliza nessa média.
+
+Por que desvio-padrão e não só "esperar 2 segundos e pronto": 2 segundos é o **mínimo** —
+tempo pra encher a janela de 20 leituras a 100ms — não uma garantia de que o peso já parou de
+balançar. Se o caminhão demorar mais que isso pra acomodar (vento, rampa, frenagem brusca), a
+janela continua deslizando normalmente; o desvio-padrão das leituras **mais recentes** é quem
+decide o momento certo, não um cronômetro fixo. Isso evita persistir um peso "quase estável"
+só porque um timer estourou no momento errado.
 
 ### Detecção de presença e reinício da sessão
 
